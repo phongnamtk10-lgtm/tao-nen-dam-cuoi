@@ -1089,9 +1089,16 @@ function paintFireworks(c, w, h, g, t) {
   // ---- nhúng trong trang khác (vd website Wix): khung nhúng hay chặn tải tệp / toàn màn hình
   // → mở tab mới mang theo thiết kế (kể cả ảnh cưới, gửi qua postMessage) rồi làm tiếp ở đó
   const EMBED = (() => { try { return window.self !== window.top; } catch { return true; } })();
+  // trang gốc để mở tab mới / chia sẻ: khi code được dán thẳng vào website khác (Wix "Embed HTML"
+  // dạng code, srcdoc…) địa chỉ khung là tệp tạm của họ → dùng trang chính thức
+  const HOME = 'https://phongnamtk10-lgtm.github.io/tao-nen-dam-cuoi/';
+  function pageBase() {
+    const here = location.href.split('#')[0];
+    return /^https?:$/.test(location.protocol) && !/filesusr|parastorage|wixsite|wix\.com/.test(location.host) ? here : HOME;
+  }
   function handoff(action) {
     const small = encodeState(false);
-    const url = location.href.split('#')[0] + '#d=' + encodeURIComponent(b64(JSON.stringify(small))) + '&go=' + action;
+    const url = pageBase() + '#d=' + encodeURIComponent(b64(JSON.stringify(small))) + '&go=' + action;
     const w = window.open(url, '_blank');
     if (!w) { location.href = url; return true; } // chặn cửa sổ mới: mở ngay tại khung (không kèm ảnh)
     const full = encodeState(true);
@@ -1255,9 +1262,9 @@ function paintFireworks(c, w, h, g, t) {
   // ---- link chia sẻ & trang offline ----
   const toast = msg => { const b = document.activeElement; const old = b && b.textContent; if (b && b.tagName === 'BUTTON') { b.textContent = msg; setTimeout(() => { b.textContent = old; }, 1800); } };
   $('share').onclick = async () => {
-    const url = location.href.split('#')[0] + '#d=' + encodeURIComponent(b64(JSON.stringify(encodeState(false))));
+    const url = pageBase() + '#d=' + encodeURIComponent(b64(JSON.stringify(encodeState(false))));
     try { await navigator.clipboard.writeText(url); toast('Đã sao chép link'); } catch { prompt('Sao chép link này:', url); }
-    history.replaceState(null, '', url);
+    if (pageBase() === location.href.split('#')[0]) try { history.replaceState(null, '', url); } catch { /* khung srcdoc */ }
   };
   // nhúng phông web vào tệp (dạng base64) để chạy không cần mạng
   async function inlineFonts() {
