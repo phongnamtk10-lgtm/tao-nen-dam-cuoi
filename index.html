@@ -211,8 +211,8 @@ const WEDDING_THEMES = {
   ivory: { name: 'Trắng ngà tối giản', bg1: '#fffdf8', bg2: '#e8dfcd', ink: '#4a4237', accent: '#9c7b43', accent2: '#c9aa70', pcolor: '#d4b77c', frame: 'thin', particles: 'sparkle', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
   lavender: { name: 'Tím lavender mộng mơ', bg1: '#6d4f98', bg2: '#1f1036', ink: '#f7efff', accent: '#e3c2ff', accent2: '#ffffff', pcolor: '#f0dcff', frame: 'floral', particles: 'sparkle', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
   emerald: { name: 'Xanh ngọc – vàng', bg1: '#0f5a4c', bg2: '#03201b', ink: '#f2ead2', accent: '#d6b058', accent2: '#fbe8b0', pcolor: '#f5d98c', frame: 'deco', particles: 'gold', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
-  satin: { name: 'Lụa satin champagne', bg1: '#f7ecdd', bg2: '#cfb18b', ink: '#4d3a26', accent: '#93703e', accent2: '#d2ad6e', pcolor: '#fff6e2', frame: 'thin', particles: 'sparkle', bgfx: 'satin', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
-  burgundy: { name: 'Đỏ rượu vang – nhung lụa', bg1: '#76172b', bg2: '#1f0309', ink: '#f8e8d0', accent: '#d8ae62', accent2: '#fbe4aa', pcolor: '#f3cf86', frame: 'arch', particles: 'gold', bgfx: 'satin', watermark: false, monogram: true, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  satin: { name: 'Lụa satin champagne', bg1: '#f7ecdd', bg2: '#cfb18b', ink: '#4d3a26', accent: '#93703e', accent2: '#d2ad6e', pcolor: '#fff6e2', frame: 'thin', particles: 'sparkle', bgfx: 'satinmove', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  burgundy: { name: 'Đỏ rượu vang – nhung lụa', bg1: '#76172b', bg2: '#1f0309', ink: '#f8e8d0', accent: '#d8ae62', accent2: '#fbe4aa', pcolor: '#f3cf86', frame: 'arch', particles: 'gold', bgfx: 'satinmove', watermark: false, monogram: true, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
   fairy: { name: 'Đèn dây vàng ấm (tiệc ngoài trời)', bg1: '#2c1e12', bg2: '#060302', ink: '#fff2db', accent: '#f0c27a', accent2: '#fff0c8', pcolor: '#ffc96e', frame: 'none', particles: 'fairy', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
   fireworks: { name: 'Pháo hoa rực rỡ', bg1: '#1b1236', bg2: '#020109', ink: '#fff6e6', accent: '#f4c766', accent2: '#fff3cf', pcolor: '#ffd27a', frame: 'none', particles: 'fireworks', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
   dustyblue: { name: 'Xanh dusty blue – màu nước', bg1: '#f3f7fb', bg2: '#a9bfd4', ink: '#2c4460', accent: '#4c6d92', accent2: '#89a5c4', pcolor: '#ffffff', frame: 'floral', particles: 'petals', bgfx: 'watercolor', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
@@ -235,7 +235,7 @@ const HEADING_PRESETS = ['LỄ THÀNH HÔN', 'LỄ VU QUY', 'LỄ TÂN HÔN', 'T
 
 const WEDDING_FRAMES = [['double', 'Khung đôi góc lõm'], ['deco', 'Art-deco bậc thang'], ['thin', 'Viền mảnh'], ['floral', 'Hoa ở góc'], ['leafy', 'Cành lá ở góc'], ['peach', 'Cành hoa đào'], ['arch', 'Cổng vòm'], ['none', 'Không khung']];
 const WEDDING_PARTICLES = [['petals', 'Cánh hoa rơi'], ['blossom', 'Hoa đào rơi'], ['leaves', 'Lá rơi'], ['hearts', 'Trái tim bay lên'], ['bokeh', 'Đốm sáng bokeh'], ['sparkle', 'Lấp lánh'], ['gold', 'Bụi vàng rơi'], ['confetti', 'Kim tuyến rơi'], ['snow', 'Tuyết rơi'], ['fairy', 'Đèn dây lấp lánh'], ['fireworks', 'Pháo hoa'], ['stardust', 'Mưa bụi sao (rèm sáng + đám sao dưới)'], ['galaxy', 'Ngân hà (dải sao chéo)'], ['none', 'Không']];
-const WEDDING_BGFX = [['none', 'Trơn'], ['satin', 'Lụa satin'], ['watercolor', 'Màu nước loang']];
+const WEDDING_BGFX = [['none', 'Trơn'], ['satin', 'Lụa satin'], ['satinmove', 'Lụa satin bay (chuyển động)'], ['watercolor', 'Màu nước loang']];
 const PHOTO_SHAPES = [['circle', 'Tròn'], ['arch', 'Vòm cửa'], ['rounded', 'Chữ nhật bo góc']];
 const THEME_KEYS = ['bg1', 'bg2', 'ink', 'accent', 'accent2', 'pcolor', 'frame', 'particles', 'bgfx', 'watermark', 'monogram', 'beams', 'meteors', 'nameFont', 'textFont'];
 const COUPLE_KEYS = ['name1', 'joiner', 'name2', 'date', 'lunar', 'venue', 'family1', 'family2', 'photoId']; // thông tin dùng chung cho mọi nền cưới
@@ -261,7 +261,7 @@ function isDark(g) { return (lum(g.bg1) + lum(g.bg2)) / 2 < 0.5; }
 function hash(i, k) { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); }
 
 // ---------- nền + khung ----------
-function paintBackground(c, w, h, g) {
+function paintBackground(c, w, h, g, time = 0) {
   const R = Math.hypot(w, h) * 0.62;
   const gr = c.createRadialGradient(w / 2, h * 0.42, 0, w / 2, h * 0.42, R);
   gr.addColorStop(0, g.bg1); gr.addColorStop(1, g.bg2);
@@ -269,7 +269,7 @@ function paintBackground(c, w, h, g) {
   // hoa văn chìm: chấm lưới thoi rất nhạt
   const u = Math.min(w, h), step = Math.max(14, u * 0.055);
   c.fillStyle = rgba(g.accent, isDark(g) ? 0.05 : 0.07);
-  if (g.bgfx === 'satin') paintSatin(c, w, h, g);
+  if (g.bgfx === 'satin' || g.bgfx === 'satinmove') paintSatin(c, w, h, g, g.bgfx === 'satinmove' ? time : 0);
   else if (g.bgfx === 'watercolor') paintWatercolor(c, w, h, g);
   else if (!['galaxy', 'stardust', 'fairy', 'fireworks'].includes(g.particles)) for (let y = step / 2, r = 0; y < h; y += step, r++) for (let x = (r % 2 ? step / 2 : 0); x < w + step; x += step) {
     c.beginPath(); c.moveTo(x, y - u * 0.006); c.lineTo(x + u * 0.006, y); c.lineTo(x, y + u * 0.006); c.lineTo(x - u * 0.006, y); c.fill();
@@ -286,16 +286,20 @@ function paintBackground(c, w, h, g) {
 }
 
 // lụa satin: các nếp gấp chéo, vệt bóng hẹp + bóng đổ rộng (tính trên lưới nhỏ rồi phóng mượt)
-function paintSatin(c, w, h, g) {
+// time > 0 (lụa bay): nếp lụa trôi chậm, uốn lượn như gió thổi
+let satinBuf = null;
+function paintSatin(c, w, h, g, time = 0) {
   const sw = 240, sh = Math.max(24, Math.round(sw * h / w));
-  const s = document.createElement('canvas'); s.width = sw; s.height = sh;
+  if (!satinBuf) satinBuf = document.createElement('canvas');
+  const s = satinBuf; if (s.width !== sw || s.height !== sh) { s.width = sw; s.height = sh; }
+  const T = time * 0.35 * (g.pspeed ?? 1), warp = 1.7 + 0.45 * Math.sin(T * 0.7);
   const sx = s.getContext('2d'), img = sx.createImageData(sw, sh), d = img.data;
   const dark = isDark(g), [hr, hg, hb] = dark ? rgb(g.accent2) : [255, 255, 255], [dr, dg, db] = dark ? [0, 0, 0] : rgb(g.accent);
   const asp = w / h;
   for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) {
     const X = x / sw * asp, Y = y / sh;
     const t = X * 0.82 + Y * 0.57; // trục nếp chéo
-    const v = Math.sin(t * 7.5 + 1.7 * Math.sin(t * 2.1 + Y * 3.3) + 0.9 * Math.sin(X * 3.7 - Y * 2.2));
+    const v = Math.sin(t * 7.5 - T * 1.6 + warp * Math.sin(t * 2.1 + Y * 3.3 + T * 0.9) + 0.9 * Math.sin(X * 3.7 - Y * 2.2 - T * 1.1));
     const hi = Math.pow(Math.max(0, v), 4), sh2 = Math.pow(Math.max(0, -v), 1.4);
     const i = (y * sw + x) * 4;
     if (hi > sh2) { d[i] = hr; d[i + 1] = hg; d[i + 2] = hb; d[i + 3] = hi * (dark ? 70 : 150); }
@@ -772,10 +776,14 @@ function paintPhoto(c, img, g, x, y, w, h) {
 }
 
 // Vẽ toàn bộ phần tĩnh
-function paintWeddingStatic(c, w, h, g, photo) {
+// nền có chuyển động riêng (lụa bay): vẽ nền mỗi hình, phần chữ / khung để trong bộ đệm
+const weddingBgMoves = g => g.bgfx === 'satinmove' && g.anim !== false;
+function paintWeddingBg(c, w, h, g, t) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; paintBackground(c, w, h, g, t); c.restore(); }
+// noBg = chỉ vẽ khung, ảnh, chữ (nền trong suốt) — dùng khi nền chuyển động
+function paintWeddingStatic(c, w, h, g, photo, noBg = false) {
   c.save();
   c.clearRect(0, 0, w, h);
-  paintBackground(c, w, h, g);
+  if (!noBg) paintBackground(c, w, h, g);
   if (g.frame && g.frame !== 'none') paintFrame(c, w, h, g);
   const u = Math.min(w, h);
   const inset = g.frame === 'none' ? u * 0.07 : u * 0.12;
@@ -1164,18 +1172,23 @@ function paintFireworks(c, w, h, g, t) {
   function makeRenderer() {
     let key = '', caches = [];
     return (ctx, w, h, t) => {
-      const k = JSON.stringify([g, w, h, !!photo, fontGen]);
+      const moveBg = weddingBgMoves(g); // lụa bay: nền vẽ lại mỗi hình, bộ đệm chỉ giữ khung + chữ
+      const k = JSON.stringify([g, w, h, !!photo, fontGen, moveBg]);
       const st = stagesOf(g);
       if (k !== key) {
         key = k;
-        caches = st.map(sg => { const c = document.createElement('canvas'); c.width = w; c.height = h; paintWeddingStatic(c.getContext('2d'), w, h, sg, photo); return c; });
+        caches = st.map(sg => { const c = document.createElement('canvas'); c.width = w; c.height = h; paintWeddingStatic(c.getContext('2d'), w, h, sg, photo, moveBg); return c; });
       }
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+      if (moveBg) paintWeddingBg(ctx, w, h, g, t); else ctx.clearRect(0, 0, w, h);
       if (caches.length === 1) ctx.drawImage(caches[0], 0, 0);
       else {
         const per = Math.max(3, g.storySecs || 8), n = caches.length, cyc = t / per, i = Math.floor(cyc) % n, f = (cyc - Math.floor(cyc)) * per;
-        ctx.drawImage(caches[i], 0, 0);
-        if (f > per - FADE) { ctx.globalAlpha = (f - (per - FADE)) / FADE; ctx.drawImage(caches[(i + 1) % n], 0, 0); ctx.globalAlpha = 1; }
+        const a = f > per - FADE ? (f - (per - FADE)) / FADE : 0;
+        // nền chuyển động: lớp chữ trong suốt nên phải mờ dần cảnh cũ cùng lúc hiện cảnh mới
+        ctx.globalAlpha = moveBg ? 1 - a : 1; ctx.drawImage(caches[i], 0, 0);
+        if (a > 0) { ctx.globalAlpha = a; ctx.drawImage(caches[(i + 1) % n], 0, 0); }
+        ctx.globalAlpha = 1;
       }
       if (g.anim !== false) paintWeddingParticles(ctx, w, h, g, t);
     };
