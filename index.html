@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tạo nền LED đám cưới</title>
-<meta name="description" content="Tạo nền màn hình LED đám cưới miễn phí: chọn mẫu, nhập tên cô dâu chú rể, tải ảnh PNG hoặc video chuyển động.">
+<title>Tạo nền LED đám cưới, sự kiện</title>
+<meta name="description" content="Tạo nền màn hình LED miễn phí cho đám cưới, gala, tất niên, sinh nhật, thôi nôi, kỷ niệm, hội nghị, khai trương, mừng thọ…: chọn mẫu, nhập chữ, tải ảnh PNG hoặc video chuyển động.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Dancing+Script:wght@400;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap">
@@ -91,8 +91,8 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 0 16
 <body>
 <header>
   <div>
-    <h1>Tạo nền LED <span>đám cưới</span></h1>
-    <p>Chọn mẫu, nhập tên, tải ảnh hoặc video về chiếu lên màn LED. Miễn phí.</p>
+    <h1>Tạo nền LED <span>đám cưới &amp; sự kiện</span></h1>
+    <p>Đám cưới, gala, tất niên, sinh nhật, kỷ niệm, hội nghị… Chọn mẫu, nhập chữ, tải ảnh hoặc video về chiếu lên màn LED. Miễn phí.</p>
   </div>
 </header>
 
@@ -105,30 +105,31 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 0 16
   <aside>
     <div class="card">
       <h2>Nội dung</h2>
+      <div class="row"><label for="etype">Sự kiện</label><select id="etype"></select></div>
       <div class="row"><label for="scene">Cảnh</label><select id="scene"></select></div>
       <div class="row"><label for="heading">Tiêu đề</label><input type="text" id="heading" data-k="heading"></div>
       <div class="chips" id="headChips"></div>
-      <label class="chk"><input type="checkbox" id="monogram" data-k="monogram"> Chữ lồng tên viết tắt</label>
+      <label class="chk"><input type="checkbox" id="monogram" data-k="monogram"> Chữ lồng (tên viết tắt, số tuổi…)</label>
       <div class="row" id="monoRow"><label for="mono">Chữ lồng</label><input type="text" id="mono" data-k="mono" maxlength="3" placeholder="Tự động"></div>
       <div class="row"><label for="intro">Dòng trên tên</label><input type="text" id="intro" data-k="intro" placeholder="vd: Trân trọng kính mời"></div>
-      <div class="row"><label for="name1">Chú rể</label><input type="text" id="name1" data-k="name1"></div>
+      <div class="row"><label for="name1" id="lName1">Chú rể</label><input type="text" id="name1" data-k="name1"></div>
       <div class="row"><label for="joiner">Chữ nối</label><input type="text" id="joiner" data-k="joiner"></div>
-      <div class="row"><label for="name2">Cô dâu</label><input type="text" id="name2" data-k="name2"></div>
-      <div class="row"><label for="dateISO">Ngày cưới</label><input type="date" id="dateISO"></div>
+      <div class="row"><label for="name2" id="lName2">Cô dâu</label><input type="text" id="name2" data-k="name2"></div>
+      <div class="row"><label for="dateISO" id="lDate">Ngày cưới</label><input type="date" id="dateISO"></div>
       <div class="row"><label for="date">Ghi ngày</label><input type="text" id="date" data-k="date"></div>
       <div class="row"><label for="lunar">Âm lịch</label><input type="text" id="lunar" data-k="lunar" placeholder="Tức ngày … tháng … năm …"></div>
-      <label class="chk"><input type="checkbox" id="autoLunar" checked> Tự tính âm lịch theo ngày cưới</label>
-      <div class="row"><label for="venue">Địa điểm</label><input type="text" id="venue" data-k="venue"></div>
+      <label class="chk"><input type="checkbox" id="autoLunar" checked> Tự tính âm lịch theo ngày</label>
+      <div class="row"><label for="venue" id="lVenue">Địa điểm</label><input type="text" id="venue" data-k="venue"></div>
       <div class="two">
         <div class="col"><input type="text" id="famLabel1" data-k="famLabel1" aria-label="Nhãn bên trái"><textarea id="family1" data-k="family1" placeholder="Ông Nguyễn Văn A&#10;Bà Trần Thị B"></textarea></div>
         <div class="col"><input type="text" id="famLabel2" data-k="famLabel2" aria-label="Nhãn bên phải"><textarea id="family2" data-k="family2" placeholder="Ông Lê Văn C&#10;Bà Phạm Thị D"></textarea></div>
       </div>
-      <p class="hint">Gia đình hai bên: mỗi dòng một người, để trống nếu không cần.</p>
+      <p class="hint">Hai cột tên (gia đình hai bên, ban tổ chức…): mỗi dòng một người, để trống nếu không cần.</p>
       <div class="row"><label for="message">Lời nhắn</label><textarea id="message" data-k="message" placeholder="Xuống dòng để ngắt dòng"></textarea></div>
     </div>
 
     <div class="card">
-      <h2>Ảnh cưới</h2>
+      <h2 id="lPhoto">Ảnh cưới</h2>
       <input type="file" id="photo" accept="image/*">
       <div class="two">
         <select id="photoShape" data-k="photoShape"></select>
@@ -153,7 +154,8 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 0 16
           <div class="row"><label for="psize">Cỡ hạt</label><input type="range" id="psize" data-k="psize" data-num min="0.3" max="3" step="0.05"></div>
           <label class="chk"><input type="checkbox" id="meteors" data-k="meteors"> Sao băng lướt qua</label>
           <label class="chk"><input type="checkbox" id="beams" data-k="beams"> Vệt sáng chiếu dọc</label>
-          <label class="chk"><input type="checkbox" id="watermark" data-k="watermark"> Chữ Song Hỷ chìm</label>
+          <label class="chk"><input type="checkbox" id="watermark" data-k="watermark"> Chữ Hán chìm</label>
+          <div class="row" id="wmRow"><label for="wmChar">Chữ chìm</label><select id="wmChar" data-k="wmChar"></select></div>
           <div class="two">
             <div class="row" style="grid-template-columns:minmax(0,1fr)"><label for="bg1">Nền giữa</label><input type="color" id="bg1" data-k="bg1"></div>
             <div class="row" style="grid-template-columns:minmax(0,1fr)"><label for="bg2">Nền rìa</label><input type="color" id="bg2" data-k="bg2"></div>
@@ -170,7 +172,7 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 0 16
       <h2>Trình chiếu</h2>
       <label class="chk"><input type="checkbox" id="story" data-k="story"> Chuyển cảnh lần lượt như thước phim</label>
       <div class="row" id="storyRow"><label for="storySecs">Mỗi cảnh</label><input type="range" id="storySecs" data-k="storySecs" data-num min="4" max="30" step="1"></div>
-      <p class="hint" id="storyHint">Tên và ngày cưới → gia đình hai bên → lời nhắn, chuyển mờ dần.</p>
+      <p class="hint" id="storyHint">Tên và ngày → hai cột tên → lời nhắn, chuyển mờ dần.</p>
       <button class="btn primary" id="present" type="button">Trình chiếu toàn màn hình</button>
       <div class="two">
         <button class="btn" id="share" type="button">Sao chép link</button>
@@ -224,6 +226,20 @@ const WEDDING_THEMES = {
   boho: { name: 'Boho đất nung – cổng vòm', bg1: '#f6e9db', bg2: '#d39a76', ink: '#59301f', accent: '#a2492a', accent2: '#d88a5e', pcolor: '#c98a5e', frame: 'arch', particles: 'leaves', bgfx: 'watercolor', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
   winter: { name: 'Tuyết trắng mùa đông', bg1: '#2d4c72', bg2: '#081322', ink: '#f2f7ff', accent: '#bcd5f1', accent2: '#ffffff', pcolor: '#ffffff', frame: 'thin', particles: 'snow', watermark: false, monogram: true, beams: true, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
   rosegold: { name: 'Kim tuyến vàng hồng', bg1: '#4b2a37', bg2: '#11070a', ink: '#fdeee6', accent: '#e6b298', accent2: '#ffe2d3', pcolor: '#f1c3a9', frame: 'deco', particles: 'confetti', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  // ---- mẫu cho sự kiện, tiệc (dùng được cho mọi loại) ----
+  gala: { name: 'Gala đen vàng – đèn sân khấu', bg1: '#221c13', bg2: '#030302', ink: '#f3e7cc', accent: '#d4a64a', accent2: '#ffe7a8', pcolor: '#ffd98a', frame: 'deco', particles: 'spotlights', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  yep: { name: 'Year End Party đỏ – pháo hoa', bg1: '#a3121c', bg2: '#2a0204', ink: '#fff1d6', accent: '#f2c14e', accent2: '#fff1b8', pcolor: '#ffd36b', frame: 'thin', particles: 'fireworks', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  neon: { name: 'Neon party tím – xanh', bg1: '#3a0d63', bg2: '#06010f', ink: '#f6ecff', accent: '#ff4fd8', accent2: '#6ff5ff', pcolor: '#7af7ff', frame: 'thin', particles: 'spotlights', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  bday: { name: 'Sinh nhật bóng bay pastel', bg1: '#fff8fb', bg2: '#f6c8dc', ink: '#6a2e52', accent: '#d0467f', accent2: '#f59cc1', pcolor: '#8fd3ff', frame: 'none', particles: 'balloons', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  bdaygold: { name: 'Sinh nhật đen vàng – kim tuyến', bg1: '#2a2216', bg2: '#050403', ink: '#fbf0d8', accent: '#e0b24f', accent2: '#fff0bf', pcolor: '#ffd77a', frame: 'none', particles: 'confetti', beams: true, watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  baby: { name: 'Thôi nôi xanh bạc hà', bg1: '#f4fbff', bg2: '#bfe3f2', ink: '#2b4f66', accent: '#3d8bb8', accent2: '#8cc8e6', pcolor: '#ffc75e', frame: 'none', particles: 'balloons', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  silver: { name: 'Kỷ niệm bạc – ánh kim', bg1: '#3a4250', bg2: '#0b0d12', ink: '#f1f4f8', accent: '#c9d1dc', accent2: '#ffffff', pcolor: '#e6ecf5', frame: 'deco', particles: 'sparkle', beams: true, watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  tech: { name: 'Hội nghị xanh công nghệ', bg1: '#0f3a6b', bg2: '#020a18', ink: '#eaf4ff', accent: '#38b6ff', accent2: '#bfe6ff', pcolor: '#7fd0ff', frame: 'none', particles: 'network', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  award: { name: 'Lễ trao giải – vinh quang', bg1: '#2a1e0b', bg2: '#000000', ink: '#fbefd2', accent: '#e2b24c', accent2: '#fff2c2', pcolor: '#ffe08f', frame: 'none', particles: 'gold', beams: true, watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  opening: { name: 'Khai trương hồng phát', bg1: '#c4161c', bg2: '#4a0306', ink: '#fff0c9', accent: '#ffd25a', accent2: '#fff4c4', pcolor: '#ffd84f', frame: 'double', particles: 'confetti', watermark: true, wmChar: '福', nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  longevity: { name: 'Mừng thọ đỏ – vàng', bg1: '#9c1218', bg2: '#300205', ink: '#fbe6b4', accent: '#e9b54c', accent2: '#fff3c9', pcolor: '#ffd877', frame: 'double', particles: 'gold', watermark: true, wmChar: '壽', nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  tet: { name: 'Tết – cành mai vàng', bg1: '#b3141b', bg2: '#3d0306', ink: '#ffeccc', accent: '#f5c542', accent2: '#fff0b3', pcolor: '#ffd23f', frame: 'peach', particles: 'blossom', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  xmas: { name: 'Giáng sinh xanh – tuyết', bg1: '#0f4a33', bg2: '#03140d', ink: '#fff6ea', accent: '#e0b456', accent2: '#fff1c7', pcolor: '#ffffff', frame: 'thin', particles: 'snow', beams: true, watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
 };
 
 // Cảnh = bộ chữ mẫu cho từng lúc trong tiệc cưới
@@ -237,21 +253,107 @@ const WEDDING_SCENES = {
 const WEDDING_SET = ['welcome', 'main', 'thanks']; // trọn bộ chương trình
 const HEADING_PRESETS = ['LỄ THÀNH HÔN', 'LỄ VU QUY', 'LỄ TÂN HÔN', 'TIỆC CƯỚI', 'WELCOME', 'SAVE THE DATE', 'CHÂN THÀNH CẢM ƠN', 'HAPPY WEDDING'];
 
+// ---------- Loại sự kiện ngoài đám cưới ----------
+// info = chữ mặc định (dòng tên lớn, ngày, nơi tổ chức…) dùng chung cho các cảnh của loại đó;
+// scenes = bộ chữ từng lúc (cảnh đầu = cảnh chính); set = trọn bộ; themes = mẫu màu gợi ý (xếp lên đầu)
+const EV_LABELS = { name1: 'Tên chính', joiner: 'Chữ nối', name2: 'Dòng tên 2', date: 'Ngày', venue: 'Địa điểm', photo: 'Ảnh' };
+const EVENT_TYPES = {
+  wedding: { name: 'Đám cưới', theme: 'songhy', labels: { name1: 'Tên chú rể', joiner: 'Chữ nối', name2: 'Tên cô dâu', date: 'Ngày cưới', venue: 'Địa điểm', photo: 'Ảnh cưới' } },
+  engage: { name: 'Đính hôn / Ăn hỏi', theme: 'songhy', themes: ['songhy', 'longevity', 'peach', 'blush', 'burgundy'], labels: { name1: 'Tên chú rể', joiner: 'Chữ nối', name2: 'Tên cô dâu', date: 'Ngày', venue: 'Địa điểm', photo: 'Ảnh đôi' },
+    info: { name1: 'Minh Tuấn', joiner: '&', name2: 'Thu Hà', date: '15 · 11 · 2026', venue: 'Tư gia nhà gái' },
+    scenes: { engage: { name: 'Lễ đính hôn', heading: 'LỄ ĐÍNH HÔN', intro: '', message: '' }, anhoi: { name: 'Lễ ăn hỏi', heading: 'LỄ ĂN HỎI', intro: '', message: '' }, engage_thanks: { name: 'Cảm ơn', heading: 'CHÂN THÀNH CẢM ƠN', intro: '', message: 'Cảm ơn quý họ hàng đã đến chung vui cùng gia đình' } } },
+  yep: { name: 'Tất niên / Year End Party', theme: 'yep', themes: ['yep', 'gala', 'neon', 'fireworks', 'luxury', 'award'],
+    info: { name1: 'Bứt phá 2027', joiner: '', name2: '', date: '25 · 01 · 2027', venue: 'Trung tâm Hội nghị Tiệc cưới · Sảnh Diamond', monogram: false },
+    scenes: { yep: { name: 'Tiệc tất niên', heading: 'YEAR END PARTY 2026', intro: 'Công ty ABC', message: '' }, yep_welcome: { name: 'Chào mừng', heading: 'WELCOME', intro: 'Chào mừng quý vị đến với đêm tiệc tất niên', message: '' }, yep_thanks: { name: 'Chúc mừng năm mới', heading: 'HAPPY NEW YEAR', intro: '', message: 'Cảm ơn toàn thể anh chị em đã đồng hành cùng công ty trong năm qua' } } },
+  gala: { name: 'Gala dinner / Tri ân khách hàng', theme: 'gala', themes: ['gala', 'luxury', 'award', 'neon', 'silver', 'burgundy'],
+    info: { name1: 'Đêm tri ân khách hàng', joiner: '', name2: '', date: '20 · 12 · 2026', venue: 'Khách sạn Grand Palace · Ballroom', monogram: false },
+    scenes: { gala: { name: 'Gala dinner', heading: 'GALA DINNER', intro: 'Công ty ABC trân trọng kính mời', message: '' }, gala_welcome: { name: 'Chào mừng', heading: 'WELCOME', intro: 'Chào mừng quý khách đến với', message: '' }, gala_thanks: { name: 'Cảm ơn', heading: 'THANK YOU', intro: '', message: 'Cảm ơn quý khách đã luôn tin tưởng và đồng hành' } } },
+  birthday: { name: 'Sinh nhật', theme: 'bday', themes: ['bday', 'bdaygold', 'neon', 'baby', 'rosegold', 'blush'],
+    info: { name1: 'Bảo Anh', joiner: '', name2: '', date: '18 · 10 · 2026', venue: '', mono: '18', monogram: true },
+    scenes: { birthday: { name: 'Mừng sinh nhật', heading: 'HAPPY BIRTHDAY', intro: 'Mừng sinh nhật', message: '' }, bday_welcome: { name: 'Chào mừng', heading: 'WELCOME', intro: 'Cảm ơn bạn đã đến dự tiệc sinh nhật của', message: '' }, bday_thanks: { name: 'Cảm ơn', heading: 'THANK YOU', intro: '', message: 'Cảm ơn mọi người đã đến chung vui' } } },
+  baby: { name: 'Thôi nôi / Đầy tháng', theme: 'baby', themes: ['baby', 'bday', 'blush', 'ivory', 'dustyblue'],
+    info: { name1: 'Bé Gia Bảo', joiner: '', name2: '', date: '08 · 09 · 2026', venue: '', mono: '1', monogram: true },
+    scenes: { baby: { name: 'Mừng thôi nôi', heading: 'MỪNG THÔI NÔI', intro: 'Mừng bé tròn 1 tuổi', message: '' }, fullmonth: { name: 'Mừng đầy tháng', heading: 'MỪNG ĐẦY THÁNG', intro: 'Mừng bé tròn một tháng tuổi', message: '' }, baby_thanks: { name: 'Cảm ơn', heading: 'CẢM ƠN', intro: '', message: 'Cảm ơn ông bà, cô dì chú bác đã đến chung vui cùng bé' } } },
+  anniv: { name: 'Kỷ niệm thành lập', theme: 'silver', themes: ['silver', 'gala', 'award', 'emerald', 'navy', 'tech'],
+    info: { name1: 'Công ty ABC', joiner: '', name2: '', date: '15 · 08 · 2026', venue: '', mono: '10', monogram: true },
+    scenes: { anniv: { name: 'Lễ kỷ niệm', heading: 'LỄ KỶ NIỆM 10 NĂM THÀNH LẬP', intro: '', message: 'Một thập kỷ vững bước – Cùng nhau vươn xa' }, anniv_welcome: { name: 'Chào mừng', heading: 'WELCOME', intro: 'Chào mừng quý vị đến dự lễ kỷ niệm của', message: '' }, anniv_thanks: { name: 'Cảm ơn', heading: 'TRÂN TRỌNG CẢM ƠN', intro: '', message: 'Cảm ơn quý đối tác, khách hàng đã đồng hành cùng chúng tôi' } } },
+  wedanniv: { name: 'Kỷ niệm ngày cưới', theme: 'rosegold', themes: ['rosegold', 'silver', 'starlight', 'burgundy', 'satin'],
+    info: { name1: 'Minh Tuấn', joiner: '&', name2: 'Thu Hà', date: '20 · 12 · 2026', venue: '', mono: '25', monogram: true },
+    scenes: { wedanniv: { name: 'Kỷ niệm ngày cưới', heading: 'HAPPY ANNIVERSARY', intro: 'Kỷ niệm 25 năm ngày cưới', message: '' }, wedanniv_thanks: { name: 'Cảm ơn', heading: 'CẢM ƠN', intro: '', message: 'Cảm ơn con cháu và bạn bè đã cùng chung vui' } } },
+  conf: { name: 'Hội nghị / Hội thảo', theme: 'tech', themes: ['tech', 'navy', 'silver', 'gala', 'emerald'],
+    info: { name1: 'Kết nối – Hợp tác – Phát triển', joiner: '', name2: '', date: '10 · 06 · 2026', venue: 'Trung tâm Hội nghị Quốc gia', monogram: false },
+    scenes: { conf: { name: 'Hội nghị', heading: 'HỘI NGHỊ KHÁCH HÀNG 2026', intro: 'Công ty ABC', message: '' }, conf_welcome: { name: 'Chào mừng đại biểu', heading: 'WELCOME', intro: 'Nhiệt liệt chào mừng quý đại biểu về dự', message: '' }, conf_break: { name: 'Giải lao', heading: 'GIẢI LAO', intro: '', message: 'Chương trình sẽ tiếp tục sau 15 phút' }, conf_thanks: { name: 'Cảm ơn', heading: 'THANK YOU', intro: '', message: 'Cảm ơn quý đại biểu đã tham dự' } } },
+  launch: { name: 'Ra mắt sản phẩm', theme: 'neon', themes: ['neon', 'tech', 'gala', 'silver', 'fireworks'],
+    info: { name1: 'Sản phẩm X', joiner: '', name2: '', date: '01 · 07 · 2026', venue: '', monogram: false },
+    scenes: { launch: { name: 'Lễ ra mắt', heading: 'LỄ RA MẮT', intro: 'Công ty ABC trân trọng giới thiệu', message: '' }, launch_welcome: { name: 'Chào mừng', heading: 'WELCOME', intro: 'Chào mừng quý khách đến với lễ ra mắt', message: '' }, launch_thanks: { name: 'Cảm ơn', heading: 'THANK YOU', intro: '', message: 'Cảm ơn quý khách đã quan tâm' } } },
+  award: { name: 'Lễ trao giải / Vinh danh', theme: 'award', themes: ['award', 'gala', 'starlight', 'luxury', 'neon'],
+    info: { name1: 'Ngôi sao của năm', joiner: '', name2: '', date: '28 · 12 · 2026', venue: '', monogram: false },
+    scenes: { award: { name: 'Lễ vinh danh', heading: 'LỄ VINH DANH 2026', intro: 'Đêm trao giải', message: '' }, award_welcome: { name: 'Chào mừng', heading: 'WELCOME', intro: 'Chào mừng quý vị đến với đêm vinh danh', message: '' }, award_congrats: { name: 'Chúc mừng', heading: 'CHÚC MỪNG', intro: '', message: 'Xin chúc mừng các cá nhân, tập thể được vinh danh' } } },
+  opening: { name: 'Khai trương / Khánh thành', theme: 'opening', themes: ['opening', 'songhy', 'yep', 'luxury', 'emerald'],
+    info: { name1: 'Cửa hàng ABC', joiner: '', name2: '', date: '06 · 06 · 2026', venue: '123 Đường Lê Lợi, Quận 1', monogram: false },
+    scenes: { opening: { name: 'Lễ khai trương', heading: 'LỄ KHAI TRƯƠNG', intro: 'Trân trọng kính mời quý khách đến dự lễ khai trương', message: 'Hồng phát – Vạn sự như ý' }, inaug: { name: 'Lễ khánh thành', heading: 'LỄ KHÁNH THÀNH', intro: 'Lễ khánh thành công trình', message: '' }, opening_thanks: { name: 'Cảm ơn', heading: 'TRÂN TRỌNG CẢM ƠN', intro: '', message: 'Cảm ơn quý khách đã đến chung vui' } } },
+  longevity: { name: 'Mừng thọ', theme: 'longevity', themes: ['longevity', 'songhy', 'luxury', 'emerald', 'tet'],
+    info: { name1: 'Cụ ông Nguyễn Văn An', joiner: '', name2: '', date: '12 · 02 · 2027', venue: 'Tư gia', monogram: false },
+    scenes: { longevity: { name: 'Mừng thọ', heading: 'MỪNG THỌ', intro: 'Con cháu kính mừng thượng thọ 80 tuổi', message: 'Phúc như Đông Hải – Thọ tỉ Nam Sơn' }, longevity_welcome: { name: 'Chào mừng', heading: 'KÍNH CHÀO', intro: 'Gia đình trân trọng chào mừng quý khách đến dự lễ mừng thọ', message: '' }, longevity_thanks: { name: 'Cảm ơn', heading: 'CẢM ƠN', intro: '', message: 'Gia đình xin chân thành cảm ơn quý khách' } } },
+  reunion: { name: 'Họp lớp / Hội ngộ', theme: 'fairy', themes: ['fairy', 'garden', 'navy', 'neon', 'satin'],
+    info: { name1: 'Lớp 12A1 · 2006 – 2026', joiner: '', name2: '', date: '19 · 07 · 2026', venue: '', mono: '20', monogram: false },
+    scenes: { reunion: { name: 'Họp lớp', heading: 'HỘI NGỘ 20 NĂM', intro: 'Ngày ấy – Bây giờ', message: '' }, reunion_welcome: { name: 'Chào mừng', heading: 'WELCOME BACK', intro: 'Chào mừng các bạn trở về', message: '' }, reunion_thanks: { name: 'Hẹn gặp lại', heading: 'HẸN GẶP LẠI', intro: '', message: 'Cảm ơn thầy cô và các bạn – hẹn ngày gặp lại' } } },
+  teacher: { name: 'Tri ân thầy cô / Tốt nghiệp', theme: 'blush', themes: ['blush', 'garden', 'navy', 'ivory', 'dustyblue'],
+    info: { name1: 'Mãi nhớ ơn thầy cô', joiner: '', name2: '', date: '20 · 11 · 2026', venue: '', monogram: false },
+    scenes: { teacher: { name: 'Tri ân thầy cô', heading: 'TRI ÂN THẦY CÔ', intro: 'Kỷ niệm Ngày Nhà giáo Việt Nam 20/11', message: '' }, grad: { name: 'Lễ tốt nghiệp', heading: 'LỄ TỐT NGHIỆP', intro: 'Khoá 2022 – 2026', message: 'Chúc mừng tân cử nhân' }, teacher_thanks: { name: 'Cảm ơn', heading: 'CẢM ƠN', intro: '', message: 'Cảm ơn quý thầy cô đã luôn đồng hành' } } },
+  tet: { name: 'Tết / Tân niên', theme: 'tet', themes: ['tet', 'yep', 'opening', 'songhy', 'peach'],
+    info: { name1: 'An khang thịnh vượng', joiner: '', name2: '', date: '', venue: '', monogram: false },
+    scenes: { tet: { name: 'Chúc mừng năm mới', heading: 'CHÚC MỪNG NĂM MỚI', intro: 'Xuân Đinh Mùi 2027', message: 'Vạn sự như ý' }, tannien: { name: 'Tiệc tân niên', heading: 'TIỆC TÂN NIÊN 2027', intro: 'Công ty ABC', message: '' }, tet_thanks: { name: 'Cảm ơn', heading: 'HAPPY NEW YEAR', intro: '', message: 'Chúc quý vị một năm mới an khang – thịnh vượng' } } },
+  xmas: { name: 'Giáng sinh / Năm mới', theme: 'xmas', set: ['xmas', 'countdown', 'newyear'], themes: ['xmas', 'winter', 'yep', 'fairy', 'fireworks'],
+    info: { name1: 'Giáng sinh an lành', joiner: '', name2: '', date: '24 · 12 · 2026', venue: '', monogram: false },
+    scenes: { xmas: { name: 'Giáng sinh', heading: 'MERRY CHRISTMAS', intro: '', message: 'Chúc mọi người một mùa Giáng sinh ấm áp' }, newyear: { name: 'Năm mới', heading: 'HAPPY NEW YEAR 2027', intro: '', message: 'Chào đón năm mới – Chúc mọi điều tốt đẹp' }, countdown: { name: 'Đếm ngược', heading: 'COUNTDOWN 2027', intro: 'Cùng nhau đếm ngược', message: '' } } },
+};
+// cảnh của các loại sự kiện gộp vào danh sách cảnh chung (kèm loại)
+for (const [k, s] of Object.entries(WEDDING_SCENES)) s.type = 'wedding';
+EVENT_TYPES.wedding.scenes = Object.fromEntries(Object.keys(WEDDING_SCENES).map(k => [k, WEDDING_SCENES[k]]));
+EVENT_TYPES.wedding.set = WEDDING_SET;
+for (const [tid, T] of Object.entries(EVENT_TYPES)) {
+  if (tid === 'wedding') continue;
+  T.labels = T.labels || EV_LABELS;
+  for (const [k, s] of Object.entries(T.scenes)) WEDDING_SCENES[k] = { ...s, type: tid };
+  const ks = Object.keys(T.scenes);
+  T.set = T.set || [ks.find(k => /welcome/.test(k)), ks[0], ks.find(k => /thanks|congrats/.test(k))].filter(Boolean);
+}
+const sceneType = scene => (WEDDING_SCENES[scene] && WEDDING_SCENES[scene].type) || 'wedding';
+const scenesOfType = type => Object.keys((EVENT_TYPES[type] || EVENT_TYPES.wedding).scenes);
+// tiêu đề gợi ý theo loại sự kiện
+const headingPresets = type => type === 'wedding' || !EVENT_TYPES[type] ? HEADING_PRESETS : [...new Set(Object.values(EVENT_TYPES[type].scenes).map(s => s.heading))];
+// mẫu màu xếp theo loại: mẫu gợi ý lên trước
+const themesForType = type => { const T = EVENT_TYPES[type], all = Object.keys(WEDDING_THEMES); const pri = T && T.themes ? T.themes.filter(k => WEDDING_THEMES[k]) : []; return [...pri, ...all.filter(k => !pri.includes(k))]; };
+
 const WEDDING_FRAMES = [['double', 'Khung đôi góc lõm'], ['deco', 'Art-deco bậc thang'], ['thin', 'Viền mảnh'], ['floral', 'Hoa ở góc'], ['leafy', 'Cành lá ở góc'], ['peach', 'Cành hoa đào'], ['arch', 'Cổng vòm'], ['none', 'Không khung']];
-const WEDDING_PARTICLES = [['petals', 'Cánh hoa rơi'], ['blossom', 'Hoa đào rơi'], ['leaves', 'Lá rơi'], ['hearts', 'Trái tim bay lên'], ['bokeh', 'Đốm sáng bokeh'], ['sparkle', 'Lấp lánh'], ['gold', 'Bụi vàng rơi'], ['confetti', 'Kim tuyến rơi'], ['snow', 'Tuyết rơi'], ['fairy', 'Đèn dây lấp lánh'], ['fireworks', 'Pháo hoa'], ['stardust', 'Mưa bụi sao (rèm sáng + đám sao dưới)'], ['galaxy', 'Ngân hà (dải sao chéo)'], ['none', 'Không']];
+const WEDDING_PARTICLES = [['petals', 'Cánh hoa rơi'], ['blossom', 'Hoa đào rơi'], ['leaves', 'Lá rơi'], ['hearts', 'Trái tim bay lên'], ['bokeh', 'Đốm sáng bokeh'], ['sparkle', 'Lấp lánh'], ['gold', 'Bụi vàng rơi'], ['confetti', 'Kim tuyến rơi'], ['snow', 'Tuyết rơi'], ['fairy', 'Đèn dây lấp lánh'], ['fireworks', 'Pháo hoa'], ['balloons', 'Bóng bay bay lên'], ['spotlights', 'Đèn sân khấu quét'], ['network', 'Mạng kết nối (công nghệ)'], ['stardust', 'Mưa bụi sao (rèm sáng + đám sao dưới)'], ['galaxy', 'Ngân hà (dải sao chéo)'], ['none', 'Không']];
 const WEDDING_BGFX = [['none', 'Trơn'], ['satin', 'Lụa satin'], ['satinmove', 'Lụa satin bay (chuyển động)'], ['watercolor', 'Màu nước loang']];
 const PHOTO_SHAPES = [['circle', 'Tròn'], ['arch', 'Vòm cửa'], ['rounded', 'Chữ nhật bo góc']];
-const THEME_KEYS = ['bg1', 'bg2', 'ink', 'accent', 'accent2', 'pcolor', 'frame', 'particles', 'bgfx', 'watermark', 'monogram', 'beams', 'meteors', 'nameFont', 'textFont'];
-const COUPLE_KEYS = ['name1', 'joiner', 'name2', 'date', 'lunar', 'venue', 'family1', 'family2', 'photoId']; // thông tin dùng chung cho mọi nền cưới
+const THEME_KEYS = ['bg1', 'bg2', 'ink', 'accent', 'accent2', 'pcolor', 'frame', 'particles', 'bgfx', 'watermark', 'wmChar', 'monogram', 'beams', 'meteors', 'nameFont', 'textFont'];
+const COUPLE_KEYS = ['name1', 'joiner', 'name2', 'mono', 'date', 'lunar', 'venue', 'family1', 'family2', 'photoId']; // thông tin dùng chung cho mọi nền cùng chương trình
+const WM_CHARS = [['囍', 'Song Hỷ 囍'], ['福', 'Phúc 福'], ['壽', 'Thọ 壽'], ['祿', 'Lộc 祿']];
+
+// chữ mặc định của loại sự kiện (tên, ngày, địa điểm, chữ lồng) — đám cưới giữ như cũ
+function eventInfo(type) {
+  const T = EVENT_TYPES[type];
+  if (!T || !T.info) return { name1: 'Minh Tuấn', joiner: '&', name2: 'Thu Hà', mono: '', date: '20 · 12 · 2026', venue: 'Trung tâm Tiệc cưới Hoa Sen · Sảnh Ruby' };
+  const { monogram, ...rest } = T.info;
+  return { mono: '', ...rest };
+}
+// loại sự kiện quyết định có chữ lồng hay không (vd tuổi sinh nhật); undefined = theo mẫu màu
+const eventMonogram = type => EVENT_TYPES[type] && EVENT_TYPES[type].info ? EVENT_TYPES[type].info.monogram : undefined;
 
 function weddingDefaults(theme = 'songhy', scene = 'main') {
   const t = WEDDING_THEMES[theme] || WEDDING_THEMES.songhy, s = WEDDING_SCENES[scene] || WEDDING_SCENES.main;
   const th = {}; for (const k of THEME_KEYS) th[k] = t[k] ?? (k === 'bgfx' ? 'none' : false);
+  const type = sceneType(scene), mg = eventMonogram(type);
+  if (mg !== undefined) th.monogram = mg;
   return {
     theme, scene, ...th,
-    heading: t.noHeading && scene === 'main' ? '' : s.heading, mono: '', intro: s.intro, message: s.message,
-    name1: 'Minh Tuấn', joiner: '&', name2: 'Thu Hà', date: '20 · 12 · 2026', lunar: '', venue: 'Trung tâm Tiệc cưới Hoa Sen · Sảnh Ruby',
-    family1: '', family2: '', famLabel1: 'NHÀ TRAI', famLabel2: 'NHÀ GÁI',
+    heading: t.noHeading && scene === 'main' ? '' : s.heading, intro: s.intro, message: s.message,
+    ...eventInfo(type), lunar: '',
+    family1: '', family2: '', famLabel1: type === 'wedding' || type === 'engage' ? 'NHÀ TRAI' : '', famLabel2: type === 'wedding' || type === 'engage' ? 'NHÀ GÁI' : '',
     photoId: '', photoShape: 'circle', photoSide: 'left',
     density: 1, pspeed: 1, psize: 1, anim: true, textScale: 1, syncCouple: true,
   };
@@ -275,14 +377,14 @@ function paintBackground(c, w, h, g, time = 0) {
   c.fillStyle = rgba(g.accent, isDark(g) ? 0.05 : 0.07);
   if (g.bgfx === 'satin' || g.bgfx === 'satinmove') paintSatin(c, w, h, g, g.bgfx === 'satinmove' ? time : 0);
   else if (g.bgfx === 'watercolor') paintWatercolor(c, w, h, g);
-  else if (!['galaxy', 'stardust', 'fairy', 'fireworks'].includes(g.particles)) for (let y = step / 2, r = 0; y < h; y += step, r++) for (let x = (r % 2 ? step / 2 : 0); x < w + step; x += step) {
+  else if (!['galaxy', 'stardust', 'fairy', 'fireworks', 'spotlights', 'network'].includes(g.particles)) for (let y = step / 2, r = 0; y < h; y += step, r++) for (let x = (r % 2 ? step / 2 : 0); x < w + step; x += step) {
     c.beginPath(); c.moveTo(x, y - u * 0.006); c.lineTo(x + u * 0.006, y); c.lineTo(x, y + u * 0.006); c.lineTo(x - u * 0.006, y); c.fill();
   }
   if (g.beams) paintBeams(c, w, h, g);
   if (g.particles === 'galaxy') paintNebula(c, w, h, g);
   if (g.watermark) {
     c.save(); c.globalAlpha = 0.08; c.fillStyle = g.accent; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = `700 ${Math.round(u * 0.86)}px "Microsoft YaHei", "SimSun", serif`; c.fillText('囍', w / 2, h / 2 + u * 0.03); c.restore();
+    c.font = `700 ${Math.round(u * 0.86)}px "Microsoft YaHei", "SimSun", serif`; c.fillText(g.wmChar || '囍', w / 2, h / 2 + u * 0.03); c.restore();
   }
   const v = c.createRadialGradient(w / 2, h / 2, u * 0.35, w / 2, h / 2, Math.hypot(w, h) * 0.6);
   v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, isDark(g) ? 'rgba(0,0,0,0.45)' : rgba(g.accent, 0.14));
@@ -365,14 +467,15 @@ function paintMono(c, g, cx, cy, fs) {
   c.save();
   c.font = `300 ${fs.toFixed(1)}px "${g.textFont || 'Cambria'}", serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
   c.fillStyle = g.accent2; c.shadowColor = rgba(g.accent2, 0.6); c.shadowBlur = fs * 0.12;
-  const chars = [...txt], ov = fs * 0.3;
+  // con số (tuổi, số năm): đứng thẳng hàng, không lồng chồng như chữ cái
+  const num = /^\d+$/.test(txt), chars = [...txt], ov = num ? -fs * 0.02 : fs * 0.3;
   const ws = chars.map(ch => c.measureText(ch).width);
   const total = ws.reduce((a, b) => a + b, 0) - ov * (chars.length - 1);
   let x = cx - total / 2;
-  chars.forEach((ch, i) => { c.fillText(ch, x + ws[i] / 2, cy + (i % 2 ? fs * 0.08 : -fs * 0.04)); x += ws[i] - ov; });
+  chars.forEach((ch, i) => { c.fillText(ch, x + ws[i] / 2, cy + (num ? 0 : i % 2 ? fs * 0.08 : -fs * 0.04)); x += ws[i] - ov; });
   // nét ngang mảnh xuyên qua chữ lồng
   c.shadowBlur = 0; c.strokeStyle = rgba(g.accent2, 0.85); c.lineWidth = Math.max(1, fs * 0.012);
-  c.beginPath(); c.moveTo(cx - total * 0.62, cy + fs * 0.06); c.lineTo(cx + total * 0.62, cy + fs * 0.06); c.stroke();
+  if (!num) { c.beginPath(); c.moveTo(cx - total * 0.62, cy + fs * 0.06); c.lineTo(cx + total * 0.62, cy + fs * 0.06); c.stroke(); }
   c.restore();
 }
 
@@ -792,6 +895,7 @@ function layoutBoxes(w, h, g, hasPhoto) {
   // mưa bụi sao: chừa phần dưới cho đám sao lấp lánh (như sân khấu thật)
   if (g.particles === 'stardust' && w / h < 3) { by = h * 0.06; bh = h * 0.58; }
   if (g.frame === 'arch') { by += u * 0.04; bh -= u * 0.04; } // chừa phần bo tròn của vòm
+  if (g.frame === 'peach' && w / h < 3) { by += u * 0.06; bh -= u * 0.1; } // chừa cành hoa ở góc trên trái / dưới phải
   if (g.particles === 'fairy' && w / h < 3) { by += h * 0.08; bh -= h * 0.08; bx += w * 0.06; bw -= w * 0.12; } // chừa dây đèn trên + rèm đèn hai bên
   let ph0 = null;
   if (hasPhoto) {
@@ -870,6 +974,15 @@ function sprite(type, col, px) {
   } else if (type === 'confetti') {
     const gr = c.createLinearGradient(m - px * 0.8, 0, m + px * 0.8, 0); gr.addColorStop(0, col); gr.addColorStop(0.5, '#ffffff'); gr.addColorStop(1, col);
     c.fillStyle = gr; c.fillRect(m - px * 0.8, m - px * 0.32, px * 1.6, px * 0.64);
+  } else if (type === 'balloons') { // bóng bay: thân bầu dục bóng loáng + nút + dây
+    const cy = m - px * 0.28, rx = px * 0.5, ry = px * 0.62;
+    c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = Math.max(1, px * 0.03);
+    c.beginPath(); c.moveTo(m, cy + ry); c.bezierCurveTo(m - px * 0.12, cy + ry + px * 0.3, m + px * 0.12, cy + ry + px * 0.5, m - px * 0.04, m + px * 0.98); c.stroke();
+    c.fillStyle = col; c.beginPath(); c.moveTo(m, cy + ry - px * 0.02); c.lineTo(m - px * 0.07, cy + ry + px * 0.08); c.lineTo(m + px * 0.07, cy + ry + px * 0.08); c.fill();
+    const gr = c.createRadialGradient(m - rx * 0.35, cy - ry * 0.4, px * 0.02, m, cy, ry * 1.05);
+    gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.22, col); gr.addColorStop(1, rgba(col, 0.85));
+    c.fillStyle = gr; c.beginPath(); c.ellipse(m, cy, rx, ry, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = 'rgba(0,0,0,0.12)'; c.beginPath(); c.ellipse(m + rx * 0.25, cy + ry * 0.3, rx * 0.55, ry * 0.5, -0.5, 0, Math.PI * 2); c.fill();
   } else { // gold
     const gr = c.createRadialGradient(m, m, 0, m, m, px); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.25, rgba(col, 0.95)); gr.addColorStop(1, rgba(col, 0));
     c.fillStyle = gr; c.beginPath(); c.arc(m, m, px, 0, Math.PI * 2); c.fill();
@@ -892,12 +1005,15 @@ function paintParticlesAll(c, w, h, g, t) {
   if (type === 'galaxy') { paintGalaxyStars(c, w, h, g, t); return; }
   if (type === 'fairy') { paintFairy(c, w, h, g, t); return; }
   if (type === 'fireworks') { paintFireworks(c, w, h, g, t); return; }
-  const base = { petals: 34, blossom: 28, leaves: 26, hearts: 22, bokeh: 26, sparkle: 46, gold: 70, confetti: 60, snow: 110 }[type] || 30;
+  if (type === 'spotlights') { paintSpotlights(c, w, h, g, t); return; }
+  if (type === 'network') { paintNetwork(c, w, h, g, t); return; }
+  const base = { petals: 34, blossom: 28, leaves: 26, hearts: 22, bokeh: 26, sparkle: 46, gold: 70, confetti: 60, snow: 110, balloons: 14 }[type] || 30;
   const n = Math.round(base * area * Math.max(0, g.density ?? 1));
-  const sz = ({ petals: 0.022, blossom: 0.022, leaves: 0.026, hearts: 0.018, bokeh: 0.032, sparkle: 0.016, gold: 0.006, confetti: 0.012, snow: 0.008 }[type] || 0.02) * u * (g.psize || 1);
+  const sz = ({ petals: 0.022, blossom: 0.022, leaves: 0.026, hearts: 0.018, bokeh: 0.032, sparkle: 0.016, gold: 0.006, confetti: 0.012, snow: 0.008, balloons: 0.055 }[type] || 0.02) * u * (g.psize || 1);
   const sp = g.pspeed ?? 1, col = g.pcolor || g.accent2;
-  // kim tuyến: ba màu xen kẽ
-  const sprs = type === 'confetti' ? [col, g.accent2, g.accent].map(cc => sprite(type, cc, sz)) : [sprite(type, col, sz)];
+  // kim tuyến, bóng bay: nhiều màu xen kẽ
+  const sprs = type === 'confetti' ? [col, g.accent2, g.accent].map(cc => sprite(type, cc, sz))
+    : type === 'balloons' ? [col, g.accent, g.accent2, '#ffd166'].map(cc => sprite(type, cc, sz)) : [sprite(type, col, sz)];
   const half = sprs[0].width / 2;
   c.save();
   for (let i = 0; i < n; i++) {
@@ -910,12 +1026,13 @@ function paintParticlesAll(c, w, h, g, t) {
       a = Math.pow(Math.max(0, Math.sin(t * sp * (0.7 + r3 * 1.4) + r4 * 6.283)), 3);
       if (a < 0.02) continue;
     } else {
-      const rising = type === 'hearts' || type === 'bokeh';
-      const v = ({ bokeh: 0.018, gold: 0.07, confetti: 0.08, snow: 0.04 }[type] || 0.055) * (0.6 + r4 * 0.8) * sp; // phần chiều cao / giây
+      const rising = type === 'hearts' || type === 'bokeh' || type === 'balloons';
+      const v = ({ bokeh: 0.018, gold: 0.07, confetti: 0.08, snow: 0.04, balloons: 0.05 }[type] || 0.055) * (0.6 + r4 * 0.8) * sp; // phần chiều cao / giây
       const m = sz * 2 / h;
       let p = (r2 + t * v) % 1; p = p * (1 + 2 * m) - m;
       y = (rising ? 1 - p : p) * h;
-      x = r1 * w + Math.sin(t * sp * (0.35 + r3 * 0.5) + r5 * 6.283) * u * (type === 'bokeh' ? 0.03 : type === 'snow' ? 0.04 : 0.06);
+      x = r1 * w + Math.sin(t * sp * (0.35 + r3 * 0.5) + r5 * 6.283) * u * (type === 'bokeh' ? 0.03 : type === 'snow' ? 0.04 : type === 'balloons' ? 0.025 : 0.06);
+      if (type === 'balloons') { rot = Math.sin(t * sp * 0.9 + r5 * 6.283) * 0.12; a = 0.94; }
       if (type === 'petals' || type === 'leaves' || type === 'blossom' || type === 'confetti') { rot = r5 * 6.283 + t * sp * (r3 - 0.5) * (type === 'confetti' ? 4 : 2.2); sx = Math.cos(t * sp * (type === 'confetti' ? 2.5 + r4 * 3 : 0.8 + r4) + r1 * 6.283); }
       if (type === 'blossom') sx = 0.55 + 0.45 * Math.abs(sx);
       if (type === 'snow') a = 0.45 + 0.55 * r5;
@@ -1008,6 +1125,55 @@ function paintFairy(c, w, h, g, t) {
   c.restore();
 }
 
+// Đèn sân khấu quét: các luồng sáng hình nón từ dưới sàn quét qua lại (gala, tất niên, trao giải)
+function paintSpotlights(c, w, h, g, t) {
+  const u = Math.min(w, h), sp = g.pspeed ?? 1, dens = Math.max(0.2, g.density ?? 1);
+  const n = Math.max(2, Math.round(6 * dens * Math.sqrt(Math.max(0.5, w / h / 1.78))));
+  const cols = [g.pcolor || g.accent2, g.accent, g.accent2];
+  const L = Math.hypot(w, h) * 0.95, spread = 0.075 * (g.psize || 1);
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < n; i++) {
+    const x0 = w * (n === 1 ? 0.5 : 0.04 + 0.92 * i / (n - 1)), y0 = h * 1.02;
+    const lean = (x0 / w - 0.5) * -0.5; // đèn hai bên chếch vào giữa
+    const ang = lean + Math.sin(t * sp * (0.35 + hash(i, 31) * 0.3) + hash(i, 32) * 6.283) * 0.42;
+    const col = cols[i % cols.length];
+    c.save(); c.translate(x0, y0); c.rotate(ang);
+    for (const [k, al] of [[1.8, 0.07], [1, 0.16]]) { // quầng mờ rộng + lõi sáng
+      const gr = c.createLinearGradient(0, 0, 0, -L);
+      gr.addColorStop(0, rgba(col, al)); gr.addColorStop(0.55, rgba(col, al * 0.35)); gr.addColorStop(1, rgba(col, 0));
+      const hw = Math.tan(spread * k) * L, b = u * 0.008 * k;
+      c.fillStyle = gr; c.beginPath(); c.moveTo(-b, 0); c.lineTo(-hw, -L); c.lineTo(hw, -L); c.lineTo(b, 0); c.closePath(); c.fill();
+    }
+    const fl = c.createRadialGradient(0, 0, 0, 0, 0, u * 0.05); fl.addColorStop(0, rgba(col, 0.5)); fl.addColorStop(1, rgba(col, 0));
+    c.fillStyle = fl; c.fillRect(-u * 0.05, -u * 0.05, u * 0.1, u * 0.1);
+    c.restore();
+  }
+  c.restore();
+}
+
+// Mạng kết nối: chấm sáng trôi chậm, nối nhau bằng đường mảnh khi ở gần (hội nghị, công nghệ)
+function paintNetwork(c, w, h, g, t) {
+  const u = Math.min(w, h), sp = g.pspeed ?? 1, area = Math.max(0.5, Math.min(2.5, (w * h) / (1920 * 1080)));
+  const n = Math.min(160, Math.round(55 * area * Math.max(0, g.density ?? 1))), col = g.pcolor || g.accent2;
+  const D = u * 0.2 * (0.8 + 0.2 * (g.psize || 1)), pts = [];
+  for (let i = 0; i < n; i++) {
+    const r1 = hash(i, 41), r2 = hash(i, 42), r3 = hash(i, 43), r4 = hash(i, 44);
+    const x = w * (-0.05 + 1.1 * ((r1 + t * sp * 0.006 * (r3 - 0.5)) % 1 + 1) % 1) + Math.sin(t * sp * (0.2 + r3 * 0.3) + r4 * 6.283) * u * 0.04;
+    const y = h * r2 + Math.cos(t * sp * (0.18 + r4 * 0.3) + r3 * 6.283) * u * 0.05;
+    pts.push([x, y, r3]);
+  }
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'lighter';
+  c.strokeStyle = col; c.lineWidth = Math.max(1, u * 0.0016);
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+    const dx = pts[i][0] - pts[j][0], dy = pts[i][1] - pts[j][1]; if (Math.abs(dx) > D || Math.abs(dy) > D) continue;
+    const d = Math.hypot(dx, dy); if (d > D) continue;
+    c.globalAlpha = (1 - d / D) * 0.38; c.beginPath(); c.moveTo(pts[i][0], pts[i][1]); c.lineTo(pts[j][0], pts[j][1]); c.stroke();
+  }
+  const dot = sprite('gold', col, u * 0.007 * (g.psize || 1)), hd = dot.width / 2;
+  pts.forEach(([x, y, r], i) => { c.globalAlpha = 0.55 + 0.45 * Math.sin(t * sp * (1 + r * 2) + i); c.drawImage(dot, x - hd, y - hd); });
+  c.restore();
+}
+
 // Pháo hoa: tên lửa bay lên rồi nổ thành chùm tia, rơi nhẹ và tắt dần
 function paintFireworks(c, w, h, g, t) {
   const u = Math.min(w, h), sp = Math.max(0.1, g.pspeed ?? 1), dens = Math.max(0, g.density ?? 1);
@@ -1059,7 +1225,7 @@ function paintFireworks(c, w, h, g, t) {
   const SIZES = [['1920x1080', 'Full HD 16:9 · 1920 × 1080'], ['3840x2160', '4K 16:9 · 3840 × 2160'], ['2560x1080', 'Màn rộng 21:9 · 2560 × 1080'], ['3840x1080', 'LED dài · 3840 × 1080'], ['1920x540', 'LED dài · 1920 × 540'], ['1440x1080', 'Máy chiếu 4:3 · 1440 × 1080'], ['1080x1920', 'Dọc 9:16 · 1080 × 1920'], ['1080x1440', 'Standee 3:4 · 1080 × 1440'], ['1080x1080', 'Vuông · 1080 × 1080'], ['custom', 'Tự nhập kích thước LED…']];
   const webFonts = { nameFont: 'Great Vibes', nameItalic: false, textFont: 'Cormorant Garamond' };
   const SAVE_KEYS = [...THEME_KEYS, 'heading', 'mono', 'intro', 'name1', 'joiner', 'name2', 'date', 'lunar', 'venue', 'family1', 'family2', 'famLabel1', 'famLabel2', 'message', 'photoShape', 'photoSide', 'density', 'pspeed', 'psize', 'textScale', 'nameItalic', 'story', 'storySecs'];
-  let theme = 'starlight', scene = 'main', size = '1920x1080', custom = [3840, 1152], dateISO = '2026-03-31', autoLunar = true;
+  let etype = 'wedding', theme = 'starlight', scene = 'main', size = '1920x1080', custom = [3840, 1152], dateISO = '2026-03-31', autoLunar = true;
   let g = { kind: 'wedding', ...weddingDefaults(theme, scene), ...webFonts, name1: 'Minh Hoàng', name2: 'Phương Anh', date: '31 · 03 · 2026', venue: '', story: false, storySecs: 8 };
   g.lunar = lunarText(g.date);
   let photo = null, photoData = '';
@@ -1068,7 +1234,7 @@ function paintFireworks(c, w, h, g, t) {
   const applyState = st => {
     if (!st || typeof st !== 'object') return;
     if (WEDDING_THEMES[st.theme]) theme = st.theme;
-    if (WEDDING_SCENES[st.scene]) scene = st.scene;
+    if (WEDDING_SCENES[st.scene]) { scene = st.scene; etype = sceneType(scene); }
     if (st.size) size = st.size;
     if (Array.isArray(st.custom)) custom = st.custom;
     if (st.dateISO) dateISO = st.dateISO;
@@ -1108,7 +1274,10 @@ function paintFireworks(c, w, h, g, t) {
   }
 
   const opt = (sel, list, cur) => { sel.innerHTML = ''; for (const [v, t] of list) { const o = document.createElement('option'); o.value = v; o.textContent = t; if (String(v) === String(cur)) o.selected = true; sel.append(o); } };
-  opt($('scene'), Object.entries(WEDDING_SCENES).map(([k, s]) => [k, s.name]), scene);
+  opt($('etype'), Object.entries(EVENT_TYPES).map(([k, t]) => [k, t.name]), etype);
+  const fillScenes = () => opt($('scene'), scenesOfType(etype).map(k => [k, WEDDING_SCENES[k].name]), scene);
+  fillScenes();
+  opt($('wmChar'), WM_CHARS, g.wmChar || '囍');
   opt($('frame'), WEDDING_FRAMES, g.frame);
   opt($('particles'), WEDDING_PARTICLES, g.particles);
   opt($('bgfx'), WEDDING_BGFX, g.bgfx);
@@ -1131,7 +1300,9 @@ function paintFireworks(c, w, h, g, t) {
       if (el.type === 'checkbox') el.checked = !!g[k];
       else if (document.activeElement !== el && el.value !== String(g[k] ?? '')) el.value = g[k] ?? '';
     }
-    $('nameFont').value = g.nameFont; $('textFont').value = g.textFont; $('scene').value = scene; $('size').value = size;
+    $('nameFont').value = g.nameFont; $('textFont').value = g.textFont; $('etype').value = etype; $('scene').value = scene; $('size').value = size;
+    $('wmChar').value = g.wmChar || '囍'; $('wmRow').style.display = g.watermark ? '' : 'none';
+    const L = EVENT_TYPES[etype].labels; $('lName1').textContent = L.name1; $('lName2').textContent = L.name2; $('lDate').textContent = L.date; $('lVenue').textContent = L.venue; $('lPhoto').textContent = L.photo;
     $('monoRow').style.display = g.monogram ? '' : 'none';
     $('storyRow').style.display = $('storyHint').style.display = g.story ? '' : 'none';
     $('lunar').disabled = $('autoLunar').checked;
@@ -1139,7 +1310,7 @@ function paintFireworks(c, w, h, g, t) {
     const [w, h] = outSize(); $('customSize').style.display = size === 'custom' ? '' : 'none';
     $('photoSide').style.display = w / h >= 1.3 ? '' : 'none';
     const chips = $('headChips'); chips.innerHTML = '';
-    for (const t of [...HEADING_PRESETS, '']) {
+    for (const t of [...headingPresets(etype), '']) {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (g.heading === t ? ' on' : ''); b.textContent = t || 'Không tiêu đề';
       b.onclick = () => { g.heading = t; changed(); syncForm(); }; chips.append(b);
     }
@@ -1149,13 +1320,29 @@ function paintFireworks(c, w, h, g, t) {
       const k = el.dataset.k;
       g[k] = el.type === 'checkbox' ? el.checked : el.dataset.num !== undefined ? parseFloat(el.value) : el.value;
       if (k === 'date' && autoLunar) g.lunar = lunarText(g.date);
-      if (['monogram', 'heading', 'story', 'date'].includes(k)) syncForm();
+      if (['monogram', 'heading', 'story', 'date', 'watermark'].includes(k)) syncForm();
       changed();
     });
   }
   const fmtDate = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? `${m[3]} · ${m[2]} · ${m[1]}` : ''; };
   $('dateISO').onchange = () => { dateISO = $('dateISO').value; const s = fmtDate(dateISO); if (s) { g.date = s; if (autoLunar) g.lunar = lunarText(s); } changed(); syncForm(); };
   $('autoLunar').onchange = () => { autoLunar = $('autoLunar').checked; if (autoLunar) g.lunar = lunarText(g.date); changed(); syncForm(); };
+  // đổi loại sự kiện: chữ mặc định của loại đó, cảnh chính, mẫu màu gợi ý
+  $('etype').onchange = () => {
+    etype = $('etype').value; const T = EVENT_TYPES[etype];
+    scene = scenesOfType(etype)[0]; fillScenes();
+    Object.assign(g, eventInfo(etype));
+    const dm = /^(\d{1,2})\D+(\d{1,2})\D+(\d{4})$/.exec(String(g.date).trim());
+    if (dm) { dateISO = `${dm[3]}-${dm[2].padStart(2, '0')}-${dm[1].padStart(2, '0')}`; $('dateISO').value = dateISO; }
+    const wed = etype === 'wedding' || etype === 'engage';
+    autoLunar = wed; $('autoLunar').checked = wed; g.lunar = wed ? lunarText(g.date) : '';
+    g.famLabel1 = wed ? 'NHÀ TRAI' : ''; g.famLabel2 = wed ? 'NHÀ GÁI' : ''; g.family1 = g.family2 = '';
+    theme = T.theme; const t = WEDDING_THEMES[theme];
+    for (const k of THEME_KEYS) if (k !== 'nameFont' && k !== 'textFont') g[k] = t[k] ?? (k === 'bgfx' ? 'none' : false);
+    const mg = eventMonogram(etype); if (mg !== undefined) g.monogram = mg;
+    const s = WEDDING_SCENES[scene]; g.heading = t.noHeading && scene === 'main' ? '' : s.heading; g.intro = s.intro; g.message = s.message;
+    buildThemes(); changed(); syncForm();
+  };
   $('scene').onchange = () => { scene = $('scene').value; const s = WEDDING_SCENES[scene]; g.heading = WEDDING_THEMES[theme].noHeading && scene === 'main' ? '' : s.heading; g.intro = s.intro; g.message = s.message; changed(); syncForm(); };
   $('nameFont').onchange = async () => { const f = NAME_FONTS.find(x => x[0] === $('nameFont').value); g.nameFont = f[0]; g.nameItalic = f[2]; await fontsReady(); changed(); };
   $('textFont').onchange = async () => { g.textFont = $('textFont').value; await fontsReady(); changed(); };
@@ -1181,7 +1368,8 @@ function paintFireworks(c, w, h, g, t) {
   const thumbs = [];
   const buildThemes = () => {
     const box = $('themes'); box.innerHTML = ''; thumbs.length = 0;
-    for (const [id, t] of Object.entries(WEDDING_THEMES)) {
+    for (const id of themesForType(etype)) {
+      const t = WEDDING_THEMES[id];
       const b = document.createElement('button'); b.type = 'button'; b.className = 'theme' + (id === theme ? ' on' : ''); b.title = t.name;
       const c = document.createElement('canvas'); c.width = 320; c.height = 180;
       const s = document.createElement('span'); s.textContent = t.name;
@@ -1189,6 +1377,7 @@ function paintFireworks(c, w, h, g, t) {
       b.onclick = () => {
         theme = id; box.querySelectorAll('.theme').forEach(x => x.classList.remove('on')); b.classList.add('on');
         for (const k of THEME_KEYS) if (k !== 'nameFont' && k !== 'textFont') g[k] = t[k] ?? (k === 'bgfx' ? 'none' : false);
+        const mg = eventMonogram(etype); if (mg !== undefined) g.monogram = mg;
         if (t.noHeading && scene === 'main') g.heading = '';
         else if (!g.heading) g.heading = WEDDING_SCENES[scene].heading;
         changed(); syncForm();
@@ -1198,7 +1387,8 @@ function paintFireworks(c, w, h, g, t) {
   };
   function drawThumbs() {
     for (const [id, c] of thumbs) {
-      const tg = { kind: 'wedding', ...weddingDefaults(id, 'main'), ...webFonts, nameFont: g.nameFont, nameItalic: g.nameItalic, name1: g.name1, name2: g.name2, date: g.date, venue: '' };
+      const ev = etype === 'wedding' ? {} : { heading: g.heading, intro: g.intro, joiner: g.joiner, mono: g.mono, monogram: g.monogram };
+      const tg = { kind: 'wedding', ...weddingDefaults(id, 'main'), ...webFonts, nameFont: g.nameFont, nameItalic: g.nameItalic, name1: g.name1, name2: g.name2, date: g.date, venue: '', ...ev };
       const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0);
       paintWeddingStatic(x, 320, 180, tg, null); paintWeddingParticles(x, 320, 180, tg, 2.3);
     }
@@ -1296,7 +1486,7 @@ function paintFireworks(c, w, h, g, t) {
 
   // ---- tải về ảnh / video ----
   const slug = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
-  function fileBase() { const [w, h] = outSize(); return `nen-cuoi-${slug(g.name1) || 'chu-re'}-${slug(g.name2) || 'co-dau'}-${w}x${h}`; }
+  function fileBase() { const [w, h] = outSize(); return etype === 'wedding' ? `nen-cuoi-${slug(g.name1) || 'chu-re'}-${slug(g.name2) || 'co-dau'}-${w}x${h}` : `nen-${slug(EVENT_TYPES[etype].name.split(' / ')[0])}-${slug(g.name1) || 'su-kien'}-${w}x${h}`; }
   function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 120000); }
   $('dlPng').onclick = () => {
     if (EMBED && handoff('png')) return;
