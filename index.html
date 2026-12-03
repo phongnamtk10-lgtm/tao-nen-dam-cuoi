@@ -1074,7 +1074,7 @@ function paintFireworks(c, w, h, g, t) {
     if (st.dateISO) dateISO = st.dateISO;
     if (st.autoLunar !== undefined) autoLunar = !!st.autoLunar;
     for (const k of SAVE_KEYS) if (st.g && st.g[k] !== undefined) g[k] = st.g[k];
-    if (st.photo) { photoData = st.photo; const img = new Image(); img.onload = () => { photo = img; g.photoId = 'web'; changed(); syncForm(); }; img.src = st.photo; }
+    if (st.photo) { photoData = st.photo; return new Promise(res => { const img = new Image(); img.onload = () => { photo = img; g.photoId = 'web'; changed(); syncForm(); res(); }; img.onerror = res; img.src = st.photo; }); }
   };
   const encodeState = withPhoto => {
     const st = { theme, scene, size, custom, dateISO, autoLunar, g: Object.fromEntries(SAVE_KEYS.map(k => [k, g[k]])) };
@@ -1083,7 +1083,22 @@ function paintFireworks(c, w, h, g, t) {
   };
   const b64 = s => btoa(unescape(encodeURIComponent(s))), unb64 = s => decodeURIComponent(escape(atob(s)));
   if (PRESET) applyState(PRESET);
-  else if (/^#d=/.test(location.hash)) { try { applyState(JSON.parse(unb64(decodeURIComponent(location.hash.slice(3))))); } catch { /* link hỏng: dùng mặc định */ } }
+  const HP = new URLSearchParams(location.hash.slice(1)), GO = HP.get('go');
+  if (!PRESET && HP.get('d')) { try { applyState(JSON.parse(unb64(HP.get('d')))); } catch { /* link hỏng: dùng mặc định */ } }
+
+  // ---- nhúng trong trang khác (vd website Wix): khung nhúng hay chặn tải tệp / toàn màn hình
+  // → mở tab mới mang theo thiết kế (kể cả ảnh cưới, gửi qua postMessage) rồi làm tiếp ở đó
+  const EMBED = (() => { try { return window.self !== window.top; } catch { return true; } })();
+  function handoff(action) {
+    const small = encodeState(false);
+    const url = location.href.split('#')[0] + '#d=' + encodeURIComponent(b64(JSON.stringify(small))) + '&go=' + action;
+    const w = window.open(url, '_blank');
+    if (!w) { location.href = url; return true; } // chặn cửa sổ mới: mở ngay tại khung (không kèm ảnh)
+    const full = encodeState(true);
+    const onMsg = e => { if (e.source === w && e.data === 'pp-ready') { w.postMessage({ ppState: full }, '*'); removeEventListener('message', onMsg); } };
+    addEventListener('message', onMsg); setTimeout(() => removeEventListener('message', onMsg), 30000);
+    return true;
+  }
 
   const opt = (sel, list, cur) => { sel.innerHTML = ''; for (const [v, t] of list) { const o = document.createElement('option'); o.value = v; o.textContent = t; if (String(v) === String(cur)) o.selected = true; sel.append(o); } };
   opt($('scene'), Object.entries(WEDDING_SCENES).map(([k, s]) => [k, s.name]), scene);
@@ -1235,7 +1250,7 @@ function paintFireworks(c, w, h, g, t) {
   const frame = () => { drawView(vx, view.width, view.height, (performance.now() - t0) / 1000); requestAnimationFrame(frame); };
   document.addEventListener('fullscreenchange', () => { resizeView(); });
   addEventListener('resize', () => { if (isFull()) resizeView(); });
-  $('present').onclick = () => { t0 = performance.now(); (stage.requestFullscreen ? stage.requestFullscreen() : Promise.reject()).catch(() => {}); };
+  $('present').onclick = () => { if (EMBED && handoff('present')) return; t0 = performance.now(); (stage.requestFullscreen ? stage.requestFullscreen() : Promise.reject()).catch(() => {}); };
 
   // ---- link chia sẻ & trang offline ----
   const toast = msg => { const b = document.activeElement; const old = b && b.textContent; if (b && b.tagName === 'BUTTON') { b.textContent = msg; setTimeout(() => { b.textContent = old; }, 1800); } };
@@ -1261,6 +1276,7 @@ function paintFireworks(c, w, h, g, t) {
     return out.join('\n');
   }
   $('offline').onclick = async () => {
+    if (EMBED && handoff('offline')) return;
     const btn = $('offline'), old = btn.textContent; btn.disabled = true; btn.textContent = 'Đang đóng gói…';
     try {
       let fontsCss = '';
@@ -1276,6 +1292,7 @@ function paintFireworks(c, w, h, g, t) {
   function fileBase() { const [w, h] = outSize(); return `nen-cuoi-${slug(g.name1) || 'chu-re'}-${slug(g.name2) || 'co-dau'}-${w}x${h}`; }
   function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 120000); }
   $('dlPng').onclick = () => {
+    if (EMBED && handoff('png')) return;
     const [w, h] = outSize();
     const c = document.createElement('canvas'); c.width = w; c.height = h;
     const x = c.getContext('2d');
@@ -1286,6 +1303,7 @@ function paintFireworks(c, w, h, g, t) {
   const pickMime = () => ['video/mp4;codecs=avc1.640033', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
   if (!pickMime()) { $('dlVid').disabled = true; $('vidHint').textContent = 'Trình duyệt này không quay được video, hãy dùng Chrome hoặc Edge trên máy tính.'; }
   $('dlVid').onclick = async () => {
+    if (EMBED && handoff('video')) return;
     let [w, h] = outSize();
     const k = Math.min(1, 3840 / Math.max(w, h)); w = Math.round(w * k / 2) * 2; h = Math.round(h * k / 2) * 2;
     const mime = pickMime();
@@ -1323,14 +1341,29 @@ function paintFireworks(c, w, h, g, t) {
   const preload = () => { for (const [f] of [...NAME_FONTS, ...TEXT_FONTS]) document.fonts.load(`40px "${f}"`, 'ấơưđ').catch(() => {}); };
 
   // ---- trang trình chiếu offline: chỉ hiện màn hình, bấm để toàn màn hình ----
-  if (PRESET && PRESET.play) {
+  if ((PRESET && PRESET.play) || GO === 'present') {
     document.body.classList.add('play');
     $('playgate').onclick = () => { document.body.classList.add('live'); t0 = performance.now(); stage.requestFullscreen && stage.requestFullscreen().catch(() => {}); resizeView(); };
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) document.body.classList.remove('live'); });
   }
 
   resizeView(); syncForm(); if (!PRESET || !PRESET.play) buildThemes();
-  fontsReady().then(() => { g = { ...g }; changed(); preload(); });
+  const fontsP = fontsReady().then(() => { g = { ...g }; changed(); preload(); });
+  if (EMBED) { document.body.classList.add('embed'); $('vidHint').textContent += ' Tải về mở trong tab mới.'; }
+  // tab mở từ khung nhúng: nhận thiết kế đầy đủ (có ảnh) từ trang gốc rồi làm tiếp việc được nhờ
+  if (GO) {
+    const got = new Promise(res => {
+      if (!window.opener) { res(); return; }
+      addEventListener('message', async e => { if (e.source === window.opener && e.data && e.data.ppState) { await applyState(e.data.ppState); syncForm(); if (!document.body.classList.contains('play')) buildThemes(); res(); } });
+      try { window.opener.postMessage('pp-ready', '*'); } catch { res(); }
+      setTimeout(res, 4000);
+    });
+    Promise.all([got, fontsP]).then(() => {
+      history.replaceState(null, '', location.href.split('#')[0]);
+      const run = { png: 'dlPng', video: 'dlVid', offline: 'offline' }[GO];
+      if (run) setTimeout(() => $(run).click(), 300);
+    });
+  }
   requestAnimationFrame(frame);
 })();
 </script>
