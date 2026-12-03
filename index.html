@@ -784,11 +784,8 @@ function paintPhoto(c, img, g, x, y, w, h) {
 const weddingBgMoves = g => g.bgfx === 'satinmove' && g.anim !== false;
 function paintWeddingBg(c, w, h, g, t) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; paintBackground(c, w, h, g, t); c.restore(); }
 // noBg = chỉ vẽ khung, ảnh, chữ (nền trong suốt) — dùng khi nền chuyển động
-function paintWeddingStatic(c, w, h, g, photo, noBg = false) {
-  c.save();
-  c.clearRect(0, 0, w, h);
-  if (!noBg) paintBackground(c, w, h, g);
-  if (g.frame && g.frame !== 'none') paintFrame(c, w, h, g);
+// bố cục: ô ảnh cưới (nếu có) và ô chữ — dùng chung cho phần tĩnh và để hạt chừa vùng ảnh
+function layoutBoxes(w, h, g, hasPhoto) {
   const u = Math.min(w, h);
   const inset = g.frame === 'none' ? u * 0.07 : u * 0.12;
   let bx = inset, by = inset, bw = w - 2 * inset, bh = h - 2 * inset;
@@ -796,24 +793,43 @@ function paintWeddingStatic(c, w, h, g, photo, noBg = false) {
   if (g.particles === 'stardust' && w / h < 3) { by = h * 0.06; bh = h * 0.58; }
   if (g.frame === 'arch') { by += u * 0.04; bh -= u * 0.04; } // chừa phần bo tròn của vòm
   if (g.particles === 'fairy' && w / h < 3) { by += h * 0.08; bh -= h * 0.08; bx += w * 0.06; bw -= w * 0.12; } // chừa dây đèn trên + rèm đèn hai bên
-  if (photo) {
+  let ph0 = null;
+  if (hasPhoto) {
     const pw = g.photoShape === 'circle' ? 1 : 0.8; // tỉ lệ rộng / cao của khung ảnh
     if (w / h >= 1.3) {
       const ph = Math.min(bh * 0.92, bw * 0.4 / pw), pww = ph * pw;
       const left = g.photoSide !== 'right';
       const px = left ? bx + bw * 0.22 - pww / 2 : bx + bw * 0.78 - pww / 2;
-      paintPhoto(c, photo, g, Math.max(bx, Math.min(bx + bw - pww, px)), by + (bh - ph) / 2, pww, ph);
+      ph0 = { x: Math.max(bx, Math.min(bx + bw - pww, px)), y: by + (bh - ph) / 2, w: pww, h: ph };
       const gap = u * 0.04;
       if (left) { const nx = Math.max(bx, Math.min(bx + bw - pww, px)) + pww + gap; bw = bx + bw - nx; bx = nx; }
       else { bw = Math.max(bx, Math.min(bx + bw - pww, px)) - gap - bx; }
     } else {
       const ph = Math.min(bh * 0.4, bw * 0.62 / pw), pww = ph * pw;
-      paintPhoto(c, photo, g, bx + (bw - pww) / 2, by, pww, ph);
+      ph0 = { x: bx + (bw - pww) / 2, y: by, w: pww, h: ph };
       by += ph + u * 0.05; bh -= ph + u * 0.05;
     }
   }
-  if (bw > 4 && bh > 4) paintText(c, g, bx, by, bw, bh);
+  return { photo: ph0, text: { bx, by, bw, bh } };
+}
+function paintWeddingStatic(c, w, h, g, photo, noBg = false) {
+  c.save();
+  c.clearRect(0, 0, w, h);
+  if (!noBg) paintBackground(c, w, h, g);
+  if (g.frame && g.frame !== 'none') paintFrame(c, w, h, g);
+  const L = layoutBoxes(w, h, g, !!photo), p = L.photo, tb = L.text;
+  if (p) paintPhoto(c, photo, g, p.x, p.y, p.w, p.h);
+  if (tb.bw > 4 && tb.bh > 4) paintText(c, g, tb.bx, tb.by, tb.bw, tb.bh);
   c.restore();
+}
+// hạt không vẽ đè lên ảnh cưới: cắt bỏ vùng ảnh + viền ngoài
+function clipOutPhoto(c, w, h, g) {
+  const p = layoutBoxes(w, h, g, true).photo; if (!p) return;
+  const u = Math.min(p.w, p.h), o = u * 0.035 + Math.max(2, u * 0.01);
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  shapePath(c, g.photoShape, p.x - o, p.y - o, p.w + 2 * o, p.h + 2 * o);
+  c.rect(w, 0, -w, h); // hình chữ nhật ngược chiều → vùng ảnh thành lỗ
+  c.clip('evenodd');
 }
 
 // ---------- hạt chuyển động ----------
@@ -862,7 +878,12 @@ function sprite(type, col, px) {
   return s;
 }
 
-function paintWeddingParticles(c, w, h, g, t) {
+// hasPhoto = có ảnh cưới → hạt chừa vùng ảnh
+function paintWeddingParticles(c, w, h, g, t, hasPhoto = false) {
+  if (hasPhoto && g.photoId) { c.save(); clipOutPhoto(c, w, h, g); paintParticlesAll(c, w, h, g, t); c.restore(); }
+  else paintParticlesAll(c, w, h, g, t);
+}
+function paintParticlesAll(c, w, h, g, t) {
   const type = g.particles;
   if (g.meteors) paintMeteors(c, w, h, g, t);
   if (!type || type === 'none') return;
@@ -1194,7 +1215,7 @@ function paintFireworks(c, w, h, g, t) {
         if (a > 0) { ctx.globalAlpha = a; ctx.drawImage(caches[(i + 1) % n], 0, 0); }
         ctx.globalAlpha = 1;
       }
-      if (g.anim !== false) paintWeddingParticles(ctx, w, h, g, t);
+      if (g.anim !== false) paintWeddingParticles(ctx, w, h, g, t, !!photo);
     };
   }
 
@@ -1259,7 +1280,7 @@ function paintFireworks(c, w, h, g, t) {
     const c = document.createElement('canvas'); c.width = w; c.height = h;
     const x = c.getContext('2d');
     paintWeddingStatic(x, w, h, stagesOf(g)[0], photo);
-    if (g.anim !== false) paintWeddingParticles(x, w, h, g, (performance.now() - t0) / 1000);
+    if (g.anim !== false) paintWeddingParticles(x, w, h, g, (performance.now() - t0) / 1000, !!photo);
     c.toBlob(b => save(b, fileBase() + '.png'), 'image/png');
   };
   const pickMime = () => ['video/mp4;codecs=avc1.640033', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
