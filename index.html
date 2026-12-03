@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tạo nền LED đám cưới</title>
+<meta name="description" content="Tạo nền màn hình LED đám cưới miễn phí: chọn mẫu, nhập tên cô dâu chú rể, tải ảnh PNG hoặc video chuyển động.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Dancing+Script:wght@400;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root {
+  --bg: #121214; --panel: #1b1b1e; --panel2: #232327; --line: #2f2f34; --line2: #45454c;
+  --text: #ecece9; --muted: #9a9a9f; --accent: #d9a441; --accent-ink: #1a1408; --r: 4px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--text); font: 14px/1.45 "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif; }
+h1, h2, h3 { font-family: Bahnschrift, "Be Vietnam Pro", "Segoe UI", sans-serif; font-weight: 600; letter-spacing: .01em; margin: 0; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+header h1 { font-size: 18px; }
+header h1 span { color: var(--accent); }
+header p { margin: 0; color: var(--muted); font-size: 13px; }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; padding: 16px 20px 28px; max-width: 1500px; margin: 0 auto; }
+.stage { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.view { background: #000; border: 1px solid var(--line); border-radius: var(--r); display: flex; align-items: center; justify-content: center; padding: 10px; min-height: 240px; }
+.view canvas { display: block; max-width: 100%; max-height: 70vh; border-radius: 2px; }
+.themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; }
+.theme { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 4px; cursor: pointer; color: var(--text); font: inherit; text-align: left; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.theme canvas { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 2px; display: block; background: #000; }
+.theme span { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2px 2px; }
+.theme:hover { border-color: var(--line2); }
+.theme.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+aside { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+.row { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 8px; }
+.row > label { color: var(--muted); font-size: 12.5px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+input[type=text], input[type=number], select, textarea { width: 100%; min-width: 0; background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: var(--r); padding: 6px 8px; font: inherit; }
+textarea { resize: vertical; min-height: 52px; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+input[type=color] { width: 100%; height: 30px; padding: 2px; background: var(--panel2); border: 1px solid var(--line); border-radius: var(--r); }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+.chk { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+.chk input { accent-color: var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { background: var(--panel2); border: 1px solid var(--line); color: var(--text); border-radius: var(--r); padding: 3px 7px; font: 11.5px/1.3 inherit; font-family: inherit; cursor: pointer; }
+.chip:hover { border-color: var(--line2); }
+.chip.on { border-color: var(--accent); color: var(--accent); }
+.btn { background: var(--panel2); color: var(--text); border: 1px solid var(--line2); border-radius: var(--r); padding: 9px 12px; font: 600 13.5px "Be Vietnam Pro", sans-serif; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: .5; cursor: default; }
+.hint { color: var(--muted); font-size: 12px; margin: 0; }
+.bar { height: 6px; background: var(--panel2); border-radius: 3px; overflow: hidden; display: none; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); }
+details summary { cursor: pointer; color: var(--accent); font: 600 13px Bahnschrift, "Be Vietnam Pro", sans-serif; text-transform: uppercase; letter-spacing: .08em; list-style: none; }
+details summary::before { content: '+ '; }
+details[open] summary::before { content: '– '; }
+details > div { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.col { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.col input { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+/* chế độ trình chiếu: chỉ còn màn hình */
+body.play header, body.play aside, body.play .themes, body.play footer { display: none; }
+body.play .wrap { display: block; padding: 0; max-width: none; }
+body.play .view { border: 0; padding: 0; border-radius: 0; height: 100vh; min-height: 0; }
+body.play .view canvas { max-height: 100vh; max-width: 100vw; }
+.view:fullscreen { padding: 0; border: 0; background: #000; cursor: none; }
+.view:fullscreen canvas { max-height: 100vh; max-width: 100vw; width: auto; height: auto; }
+.playgate { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 10px; background: rgba(0,0,0,.55); color: #fff; font: 600 18px "Be Vietnam Pro", sans-serif; cursor: pointer; text-align: center; padding: 16px; }
+.playgate small { font-weight: 400; font-size: 13px; color: #ccc; }
+body.play .playgate { display: flex; }
+body.play.live .playgate { display: none; }
+footer { color: var(--muted); font-size: 12px; text-align: center; padding: 0 16px 24px; }
+@media (max-width: 960px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); padding: 12px 16px 24px; }
+  header { padding: 12px 16px; flex-wrap: wrap; }
+  .view { min-height: 0; padding: 6px; }
+  .view canvas { max-height: 50vh; }
+  .themes { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Tạo nền LED <span>đám cưới</span></h1>
+    <p>Chọn mẫu, nhập tên, tải ảnh hoặc video về chiếu lên màn LED. Miễn phí.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="stage">
+    <div class="view"><canvas id="view" aria-label="Xem trước nền"></canvas></div>
+    <div class="themes" id="themes"></div>
+  </section>
+
+  <aside>
+    <div class="card">
+      <h2>Nội dung</h2>
+      <div class="row"><label for="scene">Cảnh</label><select id="scene"></select></div>
+      <div class="row"><label for="heading">Tiêu đề</label><input type="text" id="heading" data-k="heading"></div>
+      <div class="chips" id="headChips"></div>
+      <label class="chk"><input type="checkbox" id="monogram" data-k="monogram"> Chữ lồng tên viết tắt</label>
+      <div class="row" id="monoRow"><label for="mono">Chữ lồng</label><input type="text" id="mono" data-k="mono" maxlength="3" placeholder="Tự động"></div>
+      <div class="row"><label for="intro">Dòng trên tên</label><input type="text" id="intro" data-k="intro" placeholder="vd: Trân trọng kính mời"></div>
+      <div class="row"><label for="name1">Chú rể</label><input type="text" id="name1" data-k="name1"></div>
+      <div class="row"><label for="joiner">Chữ nối</label><input type="text" id="joiner" data-k="joiner"></div>
+      <div class="row"><label for="name2">Cô dâu</label><input type="text" id="name2" data-k="name2"></div>
+      <div class="row"><label for="dateISO">Ngày cưới</label><input type="date" id="dateISO"></div>
+      <div class="row"><label for="date">Ghi ngày</label><input type="text" id="date" data-k="date"></div>
+      <div class="row"><label for="lunar">Âm lịch</label><input type="text" id="lunar" data-k="lunar" placeholder="Tức ngày … tháng … năm …"></div>
+      <label class="chk"><input type="checkbox" id="autoLunar" checked> Tự tính âm lịch theo ngày cưới</label>
+      <div class="row"><label for="venue">Địa điểm</label><input type="text" id="venue" data-k="venue"></div>
+      <div class="two">
+        <div class="col"><input type="text" id="famLabel1" data-k="famLabel1" aria-label="Nhãn bên trái"><textarea id="family1" data-k="family1" placeholder="Ông Nguyễn Văn A&#10;Bà Trần Thị B"></textarea></div>
+        <div class="col"><input type="text" id="famLabel2" data-k="famLabel2" aria-label="Nhãn bên phải"><textarea id="family2" data-k="family2" placeholder="Ông Lê Văn C&#10;Bà Phạm Thị D"></textarea></div>
+      </div>
+      <p class="hint">Gia đình hai bên: mỗi dòng một người, để trống nếu không cần.</p>
+      <div class="row"><label for="message">Lời nhắn</label><textarea id="message" data-k="message" placeholder="Xuống dòng để ngắt dòng"></textarea></div>
+    </div>
+
+    <div class="card">
+      <h2>Ảnh cưới</h2>
+      <input type="file" id="photo" accept="image/*">
+      <div class="two">
+        <select id="photoShape" data-k="photoShape"></select>
+        <select id="photoSide" data-k="photoSide"><option value="left">Ảnh bên trái</option><option value="right">Ảnh bên phải</option></select>
+      </div>
+      <button class="btn" id="photoClear" type="button">Bỏ ảnh</button>
+      <p class="hint">Ảnh chỉ xử lý trên máy bạn, không tải lên đâu cả.</p>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>Trang trí</summary>
+        <div>
+          <div class="row"><label for="nameFont">Phông tên</label><select id="nameFont"></select></div>
+          <div class="row"><label for="textFont">Phông chữ</label><select id="textFont"></select></div>
+          <div class="row"><label for="textScale">Cỡ chữ</label><input type="range" id="textScale" data-k="textScale" data-num min="0.5" max="1.4" step="0.01"></div>
+          <div class="row"><label for="frame">Khung</label><select id="frame" data-k="frame"></select></div>
+          <div class="row"><label for="particles">Hiệu ứng</label><select id="particles" data-k="particles"></select></div>
+          <div class="row"><label for="density">Mật độ</label><input type="range" id="density" data-k="density" data-num min="0" max="3" step="0.05"></div>
+          <div class="row"><label for="pspeed">Tốc độ</label><input type="range" id="pspeed" data-k="pspeed" data-num min="0" max="3" step="0.05"></div>
+          <div class="row"><label for="psize">Cỡ hạt</label><input type="range" id="psize" data-k="psize" data-num min="0.3" max="3" step="0.05"></div>
+          <label class="chk"><input type="checkbox" id="meteors" data-k="meteors"> Sao băng lướt qua</label>
+          <label class="chk"><input type="checkbox" id="beams" data-k="beams"> Vệt sáng chiếu dọc</label>
+          <label class="chk"><input type="checkbox" id="watermark" data-k="watermark"> Chữ Song Hỷ chìm</label>
+          <div class="two">
+            <div class="row" style="grid-template-columns:minmax(0,1fr)"><label for="bg1">Nền giữa</label><input type="color" id="bg1" data-k="bg1"></div>
+            <div class="row" style="grid-template-columns:minmax(0,1fr)"><label for="bg2">Nền rìa</label><input type="color" id="bg2" data-k="bg2"></div>
+            <div class="row" style="grid-template-columns:minmax(0,1fr)"><label for="ink">Màu chữ</label><input type="color" id="ink" data-k="ink"></div>
+            <div class="row" style="grid-template-columns:minmax(0,1fr)"><label for="accent">Màu nhấn</label><input type="color" id="accent" data-k="accent"></div>
+            <div class="row" style="grid-template-columns:minmax(0,1fr)"><label for="accent2">Nhấn sáng</label><input type="color" id="accent2" data-k="accent2"></div>
+            <div class="row" style="grid-template-columns:minmax(0,1fr)"><label for="pcolor">Màu hạt</label><input type="color" id="pcolor" data-k="pcolor"></div>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>Trình chiếu</h2>
+      <label class="chk"><input type="checkbox" id="story" data-k="story"> Chuyển cảnh lần lượt như thước phim</label>
+      <div class="row" id="storyRow"><label for="storySecs">Mỗi cảnh</label><input type="range" id="storySecs" data-k="storySecs" data-num min="4" max="30" step="1"></div>
+      <p class="hint" id="storyHint">Tên và ngày cưới → gia đình hai bên → lời nhắn, chuyển mờ dần.</p>
+      <button class="btn primary" id="present" type="button">Trình chiếu toàn màn hình</button>
+      <div class="two">
+        <button class="btn" id="share" type="button">Sao chép link</button>
+        <button class="btn" id="offline" type="button">Tải trang offline</button>
+      </div>
+      <p class="hint">Link giữ sẵn nội dung (trừ ảnh). Trang offline là một tệp .html có sẵn phông chữ và ảnh, mở trên máy nối màn LED, không cần mạng.</p>
+    </div>
+
+    <div class="card">
+      <h2>Kích thước &amp; tải về</h2>
+      <div class="row"><label for="size">Màn hình</label><select id="size"></select></div>
+      <div class="two" id="customSize">
+        <input type="number" id="cw" min="64" max="8192" step="1" aria-label="Rộng (px)" placeholder="Rộng">
+        <input type="number" id="ch" min="64" max="8192" step="1" aria-label="Cao (px)" placeholder="Cao">
+      </div>
+      <button class="btn primary" id="dlPng" type="button">Tải ảnh PNG</button>
+      <div class="two">
+        <select id="vidLen" aria-label="Độ dài video"><option value="10">Video 10 giây</option><option value="20">Video 20 giây</option><option value="30">Video 30 giây</option></select>
+        <button class="btn" id="dlVid" type="button">Tải video</button>
+      </div>
+      <div class="bar" id="bar"><i></i></div>
+      <p class="hint" id="vidHint">Video quay trực tiếp nên mất đúng bằng thời lượng. Cài phần mềm phát cho chế độ lặp (loop).</p>
+    </div>
+  </aside>
+</div>
+<div class="playgate" id="playgate">Bấm để trình chiếu toàn màn hình<small>Nhấn Esc để thoát toàn màn hình</small></div>
+<footer>Mẫu nền dùng chung bộ dựng với phần mềm trình chiếu LED HTTP PixelPilot.</footer>
+
+<script>
+// Mẫu nền đám cưới: nền màu + khung hoa văn + chữ (tên cô dâu chú rể, ngày, địa điểm…) + hạt chuyển động.
+// Khách chỉ việc thay chữ / ảnh — bố cục tự co giãn theo mọi tỉ lệ màn LED (ngang dài, vuông, dọc).
+// Phần tĩnh vẽ một lần vào bộ đệm; mỗi khung chỉ vẽ lại hạt (cánh hoa, lấp lánh…) — không tốn CPU.
+
+const WEDDING_THEMES = {
+  starlight: { name: 'Mưa sao bạc (monogram)', bg1: '#0d1020', bg2: '#000000', ink: '#f4f6ff', accent: '#dfe6ff', accent2: '#ffffff', pcolor: '#e6eeff', frame: 'none', particles: 'stardust', watermark: false, monogram: true, beams: true, noHeading: true, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  galaxy: { name: 'Ngân hà & sao băng', bg1: '#0c1638', bg2: '#01030b', ink: '#eef3ff', accent: '#bcd0ff', accent2: '#ffffff', pcolor: '#d9e4ff', frame: 'none', particles: 'galaxy', watermark: false, monogram: true, beams: false, meteors: true, noHeading: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  songhy: { name: 'Song Hỷ đỏ – vàng', bg1: '#b5161f', bg2: '#3f0306', ink: '#fbe6b4', accent: '#e9b54c', accent2: '#fff3c9', pcolor: '#ffd877', frame: 'double', particles: 'gold', watermark: true, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  luxury: { name: 'Đen vàng sang trọng', bg1: '#2b251b', bg2: '#060504', ink: '#efe3c8', accent: '#c59a3e', accent2: '#f8e5a6', pcolor: '#f3d27e', frame: 'deco', particles: 'bokeh', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  blush: { name: 'Hồng pastel lãng mạn', bg1: '#fff6f6', bg2: '#f1bfc9', ink: '#7a3a4a', accent: '#a94c63', accent2: '#d9849a', pcolor: '#e98aa2', frame: 'floral', particles: 'petals', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  garden: { name: 'Vườn xanh mộc mạc', bg1: '#f7f8f1', bg2: '#c8d7bd', ink: '#2e4733', accent: '#46683e', accent2: '#86a266', pcolor: '#7fa05e', frame: 'leafy', particles: 'leaves', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  navy: { name: 'Xanh navy – vàng hồng', bg1: '#20406f', bg2: '#071225', ink: '#f6e8da', accent: '#dcab82', accent2: '#ffe4c9', pcolor: '#f2b8a0', frame: 'thin', particles: 'hearts', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  ivory: { name: 'Trắng ngà tối giản', bg1: '#fffdf8', bg2: '#e8dfcd', ink: '#4a4237', accent: '#9c7b43', accent2: '#c9aa70', pcolor: '#d4b77c', frame: 'thin', particles: 'sparkle', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  lavender: { name: 'Tím lavender mộng mơ', bg1: '#6d4f98', bg2: '#1f1036', ink: '#f7efff', accent: '#e3c2ff', accent2: '#ffffff', pcolor: '#f0dcff', frame: 'floral', particles: 'sparkle', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  emerald: { name: 'Xanh ngọc – vàng', bg1: '#0f5a4c', bg2: '#03201b', ink: '#f2ead2', accent: '#d6b058', accent2: '#fbe8b0', pcolor: '#f5d98c', frame: 'deco', particles: 'gold', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+};
+
+// Cảnh = bộ chữ mẫu cho từng lúc trong tiệc cưới
+const WEDDING_SCENES = {
+  main: { name: 'Lễ thành hôn', heading: 'LỄ THÀNH HÔN', intro: '', message: '' },
+  welcome: { name: 'Chào mừng khách', heading: 'WELCOME', intro: 'Trân trọng chào mừng quý khách đến dự tiệc cưới của', message: '' },
+  vuquy: { name: 'Lễ vu quy', heading: 'LỄ VU QUY', intro: '', message: '' },
+  savedate: { name: 'Save the date', heading: 'SAVE THE DATE', intro: '', message: 'Hẹn gặp bạn trong ngày vui của chúng mình' },
+  thanks: { name: 'Cảm ơn', heading: 'CHÂN THÀNH CẢM ƠN', intro: '', message: 'Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi' },
+};
+const WEDDING_SET = ['welcome', 'main', 'thanks']; // trọn bộ chương trình
+const HEADING_PRESETS = ['LỄ THÀNH HÔN', 'LỄ VU QUY', 'LỄ TÂN HÔN', 'TIỆC CƯỚI', 'WELCOME', 'SAVE THE DATE', 'CHÂN THÀNH CẢM ƠN', 'HAPPY WEDDING'];
+
+const WEDDING_FRAMES = [['double', 'Khung đôi góc lõm'], ['deco', 'Art-deco bậc thang'], ['thin', 'Viền mảnh'], ['floral', 'Hoa ở góc'], ['leafy', 'Cành lá ở góc'], ['none', 'Không khung']];
+const WEDDING_PARTICLES = [['petals', 'Cánh hoa rơi'], ['leaves', 'Lá rơi'], ['hearts', 'Trái tim bay lên'], ['bokeh', 'Đốm sáng bokeh'], ['sparkle', 'Lấp lánh'], ['gold', 'Bụi vàng rơi'], ['stardust', 'Mưa bụi sao (rèm sáng + đám sao dưới)'], ['galaxy', 'Ngân hà (dải sao chéo)'], ['none', 'Không']];
+const PHOTO_SHAPES = [['circle', 'Tròn'], ['arch', 'Vòm cửa'], ['rounded', 'Chữ nhật bo góc']];
+const THEME_KEYS = ['bg1', 'bg2', 'ink', 'accent', 'accent2', 'pcolor', 'frame', 'particles', 'watermark', 'monogram', 'beams', 'meteors', 'nameFont', 'textFont'];
+const COUPLE_KEYS = ['name1', 'joiner', 'name2', 'date', 'lunar', 'venue', 'family1', 'family2', 'photoId']; // thông tin dùng chung cho mọi nền cưới
+
+function weddingDefaults(theme = 'songhy', scene = 'main') {
+  const t = WEDDING_THEMES[theme] || WEDDING_THEMES.songhy, s = WEDDING_SCENES[scene] || WEDDING_SCENES.main;
+  const th = {}; for (const k of THEME_KEYS) th[k] = t[k] ?? false;
+  return {
+    theme, scene, ...th,
+    heading: t.noHeading && scene === 'main' ? '' : s.heading, mono: '', intro: s.intro, message: s.message,
+    name1: 'Minh Tuấn', joiner: '&', name2: 'Thu Hà', date: '20 · 12 · 2026', lunar: '', venue: 'Trung tâm Tiệc cưới Hoa Sen · Sảnh Ruby',
+    family1: '', family2: '', famLabel1: 'NHÀ TRAI', famLabel2: 'NHÀ GÁI',
+    photoId: '', photoShape: 'circle', photoSide: 'left',
+    density: 1, pspeed: 1, psize: 1, anim: true, textScale: 1, syncCouple: true,
+  };
+}
+
+// ---------- tiện ích màu ----------
+function rgb(hex) { const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); const n = m ? parseInt(m[1], 16) : 0; return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgba(hex, a) { const [r, g, b] = rgb(hex); return `rgba(${r},${g},${b},${a})`; }
+function lum(hex) { const [r, g, b] = rgb(hex); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; }
+function isDark(g) { return (lum(g.bg1) + lum(g.bg2)) / 2 < 0.5; }
+function hash(i, k) { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); }
+
+// ---------- nền + khung ----------
+function paintBackground(c, w, h, g) {
+  const R = Math.hypot(w, h) * 0.62;
+  const gr = c.createRadialGradient(w / 2, h * 0.42, 0, w / 2, h * 0.42, R);
+  gr.addColorStop(0, g.bg1); gr.addColorStop(1, g.bg2);
+  c.fillStyle = gr; c.fillRect(0, 0, w, h);
+  // hoa văn chìm: chấm lưới thoi rất nhạt
+  const u = Math.min(w, h), step = Math.max(14, u * 0.055);
+  c.fillStyle = rgba(g.accent, isDark(g) ? 0.05 : 0.07);
+  if (g.particles !== 'galaxy' && g.particles !== 'stardust') for (let y = step / 2, r = 0; y < h; y += step, r++) for (let x = (r % 2 ? step / 2 : 0); x < w + step; x += step) {
+    c.beginPath(); c.moveTo(x, y - u * 0.006); c.lineTo(x + u * 0.006, y); c.lineTo(x, y + u * 0.006); c.lineTo(x - u * 0.006, y); c.fill();
+  }
+  if (g.beams) paintBeams(c, w, h, g);
+  if (g.particles === 'galaxy') paintNebula(c, w, h, g);
+  if (g.watermark) {
+    c.save(); c.globalAlpha = 0.08; c.fillStyle = g.accent; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = `700 ${Math.round(u * 0.86)}px "Microsoft YaHei", "SimSun", serif`; c.fillText('囍', w / 2, h / 2 + u * 0.03); c.restore();
+  }
+  const v = c.createRadialGradient(w / 2, h / 2, u * 0.35, w / 2, h / 2, Math.hypot(w, h) * 0.6);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, isDark(g) ? 'rgba(0,0,0,0.45)' : rgba(g.accent, 0.14));
+  c.fillStyle = v; c.fillRect(0, 0, w, h);
+}
+
+// các vệt sáng dọc chiếu từ trên xuống (kiểu sân khấu tiệc cưới)
+function paintBeams(c, w, h, g) {
+  const col = g.pcolor || g.accent2;
+  c.save(); c.globalCompositeOperation = 'lighter';
+  const n = Math.max(6, Math.round(w / h * 7));
+  for (let i = 0; i < n; i++) {
+    const x = (i + 0.5 + (hash(i, 9) - 0.5) * 0.8) / n * w, bw = w / n * (0.15 + hash(i, 8) * 0.5), a = 0.05 + hash(i, 7) * 0.1;
+    const lg = c.createLinearGradient(x - bw / 2, 0, x + bw / 2, 0);
+    lg.addColorStop(0, rgba(col, 0)); lg.addColorStop(0.5, rgba(col, a)); lg.addColorStop(1, rgba(col, 0));
+    c.fillStyle = lg; c.fillRect(x - bw / 2, 0, bw, h);
+  }
+  // làm mờ dần các vệt về phía dưới
+  c.globalCompositeOperation = 'source-over';
+  const fade = c.createLinearGradient(0, h * 0.25, 0, h * 0.95);
+  fade.addColorStop(0, rgba(g.bg2, 0)); fade.addColorStop(1, rgba(g.bg2, 0.85));
+  c.fillStyle = fade; c.fillRect(0, h * 0.25, w, h * 0.75);
+  // vầng sáng trên đỉnh
+  c.globalCompositeOperation = 'lighter';
+  const tg = c.createRadialGradient(w / 2, 0, 0, w / 2, 0, Math.max(w, h) * 0.55);
+  tg.addColorStop(0, rgba(col, 0.2)); tg.addColorStop(1, rgba(col, 0));
+  c.fillStyle = tg; c.fillRect(0, 0, w, h);
+  c.restore();
+}
+// chữ lồng: chữ cái đầu của tên gọi (từ cuối) hai người, hoặc chữ tự nhập
+function monoText(g) {
+  if (String(g.mono || '').trim()) return String(g.mono).trim().slice(0, 3);
+  const ini = n => { const p = String(n || '').trim().split(/\s+/).filter(Boolean); return p.length ? p[p.length - 1][0].toUpperCase() : ''; };
+  return ini(g.name1) + ini(g.name2);
+}
+function paintMono(c, g, cx, cy, fs) {
+  const txt = monoText(g); if (!txt) return;
+  c.save();
+  c.font = `300 ${fs.toFixed(1)}px "${g.textFont || 'Cambria'}", serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillStyle = g.accent2; c.shadowColor = rgba(g.accent2, 0.6); c.shadowBlur = fs * 0.12;
+  const chars = [...txt], ov = fs * 0.3;
+  const ws = chars.map(ch => c.measureText(ch).width);
+  const total = ws.reduce((a, b) => a + b, 0) - ov * (chars.length - 1);
+  let x = cx - total / 2;
+  chars.forEach((ch, i) => { c.fillText(ch, x + ws[i] / 2, cy + (i % 2 ? fs * 0.08 : -fs * 0.04)); x += ws[i] - ov; });
+  // nét ngang mảnh xuyên qua chữ lồng
+  c.shadowBlur = 0; c.strokeStyle = rgba(g.accent2, 0.85); c.lineWidth = Math.max(1, fs * 0.012);
+  c.beginPath(); c.moveTo(cx - total * 0.62, cy + fs * 0.06); c.lineTo(cx + total * 0.62, cy + fs * 0.06); c.stroke();
+  c.restore();
+}
+
+// gia đình hai bên: hai cột (nhà trai | nhà gái), dòng đầu là nhãn
+function paintPair(c, g, t, cx, y, fs, dark) {
+  c.save(); c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.font = t.font.replace('{S}', '100'); c.letterSpacing = '0px';
+  const mw = arr => Math.max(0, ...arr.map(x => c.measureText(x).width)) / 100 * fs;
+  const colW = Math.max(mw(t.a), mw(t.b)), both = t.a.length && t.b.length;
+  const cols = both ? [[t.a, cx - colW / 2 - fs], [t.b, cx + colW / 2 + fs]] : [[t.a.length ? t.a : t.b, cx]];
+  if (dark) { c.shadowColor = 'rgba(0,0,0,0.5)'; c.shadowBlur = fs * 0.12; }
+  for (const [arr, x] of cols) arr.forEach((ln, i) => {
+    const my = y + fs * LH * (i + 0.5);
+    if (i === 0) { const f2 = fs * 0.82; c.font = `600 ${f2.toFixed(1)}px "${g.textFont || 'Cambria'}", serif`; c.letterSpacing = (f2 * 0.2) + 'px'; c.fillStyle = g.accent; c.fillText(ln, x + f2 * 0.1, my); }
+    else { c.font = t.font.replace('{S}', fs.toFixed(1)); c.letterSpacing = '0px'; c.fillStyle = g.ink; c.fillText(ln, x, my); }
+  });
+  c.restore();
+}
+// ngân hà: dải mây sáng chéo (tĩnh, vẽ vào nền)
+function paintNebula(c, w, h, g) {
+  const col = g.pcolor || g.accent2, L = Math.hypot(w, h);
+  c.save(); c.globalCompositeOperation = 'lighter';
+  c.translate(w / 2, h / 2); c.rotate(-0.42);
+  for (let i = 0; i < 26; i++) {
+    const x = (hash(i, 31) - 0.5) * L, y = (hash(i, 32) - 0.5) * h * 0.18, r = h * (0.12 + hash(i, 33) * 0.22);
+    const hue = hash(i, 34) < 0.3 ? '#c9a6ff' : hash(i, 34) < 0.55 ? '#8fb4ff' : col;
+    const gr = c.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, rgba(hue, 0.13)); gr.addColorStop(1, rgba(hue, 0));
+    c.fillStyle = gr; c.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  c.restore();
+}
+function paintGalaxyStars(c, w, h, g, t) {
+  const u = Math.min(w, h), L = Math.hypot(w, h), area = Math.max(0.5, Math.min(2.5, (w * h) / (1920 * 1080)));
+  const n = Math.round(700 * area * Math.max(0, g.density ?? 1)), sp = g.pspeed ?? 1;
+  const spr = sprite('gold', g.pcolor || '#ffffff', u * 0.005 * (g.psize || 1)), half = spr.width / 2;
+  const ca = Math.cos(-0.42), sa = Math.sin(-0.42);
+  c.save(); c.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < n; i++) {
+    const r1 = hash(i, 41), r2 = hash(i, 42), r3 = hash(i, 43), r4 = hash(i, 44);
+    const band = i % 4 !== 0; // 3/4 sao nằm trong dải, còn lại rải khắp trời
+    let x, y;
+    if (band) {
+      const along = ((r1 + t * 0.006 * sp) % 1 - 0.5) * L, across = (r2 + r3 - 1) * h * 0.16;
+      x = w / 2 + along * ca - across * sa; y = h / 2 + along * sa + across * ca;
+    } else { x = r1 * w; y = r2 * h; }
+    const tw = Math.pow(0.5 + 0.5 * Math.sin(t * sp * (1 + r4 * 3) + r3 * 40), 2);
+    const a = band ? 0.25 + 0.75 * tw : 0.15 + 0.6 * tw;
+    if (a < 0.05) continue;
+    const k = 0.3 + r4 * (band ? 0.9 : 1.2);
+    c.globalAlpha = a; c.setTransform(k, 0, 0, k, x, y); c.drawImage(spr, -half, -half);
+  }
+  c.restore();
+}
+// sao băng: mỗi chu kỳ một vệt sáng lướt chéo, vị trí đổi theo chu kỳ
+function paintMeteors(c, w, h, g, t) {
+  const u = Math.min(w, h), per = 3.2 / Math.max(0.2, g.pspeed ?? 1), dur = 0.9;
+  c.save(); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round'; c.setTransform(1, 0, 0, 1, 0, 0);
+  for (const lane of [0, 1]) {
+    const tt = t + lane * per * 0.5, slot = Math.floor(tt / per), p = (tt - slot * per) / dur;
+    if (p < 0 || p > 1) continue;
+    const sx = (0.1 + hash(slot, 51 + lane) * 0.8) * w, sy = hash(slot, 53 + lane) * h * 0.35, len = u * (0.35 + hash(slot, 55) * 0.3);
+    const ang = 0.5 + hash(slot, 57) * 0.35, dx = Math.cos(ang), dy = Math.sin(ang);
+    const hx = sx + dx * len * p * 1.6, hy = sy + dy * len * p * 1.6, tl = len * Math.min(1, p * 2) * 0.7;
+    const a = Math.sin(p * Math.PI);
+    const gr = c.createLinearGradient(hx - dx * tl, hy - dy * tl, hx, hy);
+    gr.addColorStop(0, rgba(g.pcolor || '#ffffff', 0)); gr.addColorStop(1, rgba('#ffffff', 0.9 * a));
+    c.strokeStyle = gr; c.lineWidth = Math.max(1, u * 0.004);
+    c.beginPath(); c.moveTo(hx - dx * tl, hy - dy * tl); c.lineTo(hx, hy); c.stroke();
+    c.fillStyle = rgba('#ffffff', a); c.beginPath(); c.arc(hx, hy, Math.max(1, u * 0.004), 0, 7); c.fill();
+  }
+  c.restore();
+}
+
+// ---------- âm lịch Việt Nam (thuật toán Hồ Ngọc Đức, múi giờ +7) ----------
+const PI = Math.PI;
+function jdFromDate(dd, mm, yy) { const a = Math.floor((14 - mm) / 12), y = yy + 4800 - a, m = mm + 12 * a - 3; let jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045; if (jd < 2299161) jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - 32083; return jd; }
+function newMoon(k) {
+  const T = k / 1236.85, T2 = T * T, T3 = T2 * T, dr = PI / 180;
+  let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+  Jd1 += 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+  const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+  const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+  const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+  let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+  C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr) - 0.0004 * Math.sin(dr * 3 * Mpr);
+  C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr)) - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+  C1 = C1 - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr)) + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+  const deltat = T < -11 ? 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3 : -0.000278 + 0.000265 * T + 0.000262 * T2;
+  return Jd1 + C1 - deltat;
+}
+const nmDay = (k, tz) => Math.floor(newMoon(k) + 0.5 + tz / 24);
+function sunLong(jdn) { const T = (jdn - 2451545.0) / 36525, T2 = T * T, dr = PI / 180; const M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2; const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2; let DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M); DL += (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M); let L = (L0 + DL) * dr; L -= PI * 2 * Math.floor(L / (PI * 2)); return L; }
+const sunSector = (d, tz) => Math.floor(sunLong(d - 0.5 - tz / 24) / PI * 6);
+function month11(yy, tz) { const k = Math.floor((jdFromDate(31, 12, yy) - 2415021) / 29.530588853); let nm = nmDay(k, tz); if (sunSector(nm, tz) >= 9) nm = nmDay(k - 1, tz); return nm; }
+function leapOffset(a11, tz) { const k = Math.floor((a11 - 2415021.076998695) / 29.530588853 + 0.5); let last = 0, i = 1, arc = sunSector(nmDay(k + i, tz), tz); do { last = arc; i++; arc = sunSector(nmDay(k + i, tz), tz); } while (arc !== last && i < 14); return i - 1; }
+function solarToLunar(dd, mm, yy, tz = 7) {
+  const day = jdFromDate(dd, mm, yy), k = Math.floor((day - 2415021.076998695) / 29.530588853);
+  let start = nmDay(k + 1, tz); if (start > day) start = nmDay(k, tz);
+  let a11 = month11(yy, tz), b11 = a11, ly;
+  if (a11 >= start) { ly = yy; a11 = month11(yy - 1, tz); } else { ly = yy + 1; b11 = month11(yy + 1, tz); }
+  const ld = day - start + 1, diff = Math.floor((start - a11) / 29);
+  let leap = false, lm = diff + 11;
+  if (b11 - a11 > 365) { const lo = leapOffset(a11, tz); if (diff >= lo) { lm = diff + 10; if (diff === lo) leap = true; } }
+  if (lm > 12) lm -= 12;
+  if (lm >= 11 && diff < 4) ly -= 1;
+  return { day: ld, month: lm, year: ly, leap };
+}
+const CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'], CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+const canChi = y => `${CAN[(y + 6) % 10]} ${CHI[(y + 8) % 12]}`;
+// đọc ngày dương trong chuỗi (20 · 12 · 2026, 20/12/2026, 2026-12-20…) → dòng âm lịch
+function lunarText(dateStr) {
+  const n = String(dateStr || '').match(/\d+/g); if (!n || n.length < 3) return '';
+  let [d, m, y] = n.map(Number); if (n[0].length === 4) [y, m, d] = n.map(Number);
+  if (y < 100) y += 2000;
+  if (!(d >= 1 && d <= 31 && m >= 1 && m <= 12 && y > 1900 && y < 2200)) return '';
+  const L = solarToLunar(d, m, y), p = v => String(v).padStart(2, '0');
+  return `Tức ngày ${p(L.day)} tháng ${p(L.month)}${L.leap ? ' nhuận' : ''} năm ${canChi(L.year)}`;
+}
+
+function goldStroke(c, g, x0, y0, x1, y1) {
+  const s = c.createLinearGradient(x0, y0, x1, y1);
+  s.addColorStop(0, g.accent); s.addColorStop(0.5, g.accent2); s.addColorStop(1, g.accent);
+  return s;
+}
+function diamond(c, x, y, r) { c.beginPath(); c.moveTo(x, y - r); c.lineTo(x + r, y); c.lineTo(x, y + r); c.lineTo(x - r, y); c.closePath(); c.fill(); }
+function notched(c, x, y, w, h, r) {
+  c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.arc(x + w, y, r, Math.PI, Math.PI / 2, true);
+  c.lineTo(x + w, y + h - r); c.arc(x + w, y + h, r, -Math.PI / 2, Math.PI, true);
+  c.lineTo(x + r, y + h); c.arc(x, y + h, r, 0, -Math.PI / 2, true);
+  c.lineTo(x, y + r); c.arc(x, y, r, Math.PI / 2, 0, true); c.closePath();
+}
+function flower(c, x, y, r, col, core) {
+  c.fillStyle = col;
+  for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5; c.beginPath(); c.ellipse(x + Math.cos(a) * r * 0.55, y + Math.sin(a) * r * 0.55, r * 0.5, r * 0.32, a, 0, Math.PI * 2); c.fill(); }
+  c.fillStyle = core; c.beginPath(); c.arc(x, y, r * 0.22, 0, Math.PI * 2); c.fill();
+}
+function leaf(c, x, y, len, ang, col) {
+  c.save(); c.translate(x, y); c.rotate(ang); c.fillStyle = col;
+  c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(len * 0.5, -len * 0.32, len, 0); c.quadraticCurveTo(len * 0.5, len * 0.32, 0, 0); c.fill(); c.restore();
+}
+function branch(c, x, y, sx, sy, u, g) {
+  // cành cong từ góc vào trong, lá hai bên
+  c.save(); c.translate(x, y); c.scale(sx, sy);
+  const L = u * 0.34;
+  c.strokeStyle = rgba(g.accent, 0.8); c.lineWidth = Math.max(1, u * 0.004);
+  c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(L * 0.55, L * 0.05, L, L * 0.42); c.stroke();
+  for (let i = 1; i <= 7; i++) {
+    const t = i / 8, px = L * (0.55 * 2 * t * (1 - t) + t * t) * 1, py = L * (0.05 * 2 * t * (1 - t) + 0.42 * t * t);
+    const s = u * (0.07 - t * 0.035);
+    leaf(c, px, py, s, -0.9 + t * 0.6, rgba(i % 2 ? g.accent2 : g.accent, 0.85));
+    leaf(c, px, py, s * 0.9, 1.2 + t * 0.4, rgba(i % 2 ? g.accent : g.accent2, 0.75));
+  }
+  c.restore();
+}
+
+function paintFrame(c, w, h, g) {
+  const u = Math.min(w, h), d = u * 0.045, lw = Math.max(1, u * 0.0035);
+  c.save(); c.lineWidth = lw; c.strokeStyle = goldStroke(c, g, 0, 0, w, h); c.fillStyle = c.strokeStyle;
+  if (g.frame === 'double') {
+    const r = u * 0.06;
+    notched(c, d, d, w - 2 * d, h - 2 * d, r); c.stroke();
+    c.lineWidth = lw * 0.6; notched(c, d + u * 0.016, d + u * 0.016, w - 2 * d - u * 0.032, h - 2 * d - u * 0.032, r * 0.75); c.stroke();
+    for (const [x, y] of [[d, d], [w - d, d], [d, h - d], [w - d, h - d]]) diamond(c, x, y, u * 0.012);
+    diamond(c, w / 2, d, u * 0.014); diamond(c, w / 2, h - d, u * 0.014);
+  } else if (g.frame === 'deco') {
+    c.strokeRect(d, d, w - 2 * d, h - 2 * d);
+    for (const [x, y, sx, sy] of [[d, d, 1, 1], [w - d, d, -1, 1], [d, h - d, 1, -1], [w - d, h - d, -1, -1]]) {
+      for (let k = 1; k <= 3; k++) {
+        const o = k * u * 0.018, L = u * (0.16 - k * 0.03);
+        c.beginPath(); c.moveTo(x + sx * o, y + sy * (o + L)); c.lineTo(x + sx * o, y + sy * o); c.lineTo(x + sx * (o + L), y + sy * o); c.stroke();
+      }
+      diamond(c, x + sx * u * 0.075, y + sy * u * 0.075, u * 0.009);
+    }
+    c.beginPath(); c.moveTo(w / 2 - u * 0.12, d + u * 0.018); c.lineTo(w / 2 + u * 0.12, d + u * 0.018); c.stroke();
+    c.beginPath(); c.moveTo(w / 2 - u * 0.12, h - d - u * 0.018); c.lineTo(w / 2 + u * 0.12, h - d - u * 0.018); c.stroke();
+    diamond(c, w / 2, d, u * 0.014); diamond(c, w / 2, h - d, u * 0.014);
+  } else if (g.frame === 'thin') {
+    c.lineWidth = lw * 0.7; c.strokeRect(d, d, w - 2 * d, h - 2 * d);
+    diamond(c, w / 2, d, u * 0.01); diamond(c, w / 2, h - d, u * 0.01);
+  } else if (g.frame === 'floral') {
+    c.lineWidth = lw * 0.6; c.strokeRect(d * 1.3, d * 1.3, w - 2.6 * d, h - 2.6 * d);
+    for (const [x, y, sx, sy] of [[d * 1.3, d * 1.3, 1, 1], [w - d * 1.3, d * 1.3, -1, 1], [d * 1.3, h - d * 1.3, 1, -1], [w - d * 1.3, h - d * 1.3, -1, -1]]) {
+      for (let i = 0; i < 6; i++) leaf(c, x + sx * u * 0.02, y + sy * u * 0.02, u * 0.08, Math.atan2(sy, sx) + (i - 2.5) * 0.45, rgba(g.accent, 0.45));
+      flower(c, x, y, u * 0.065, rgba(g.accent2, 0.95), g.accent);
+      flower(c, x + sx * u * 0.1, y + sy * u * 0.02, u * 0.04, rgba(g.accent, 0.8), g.accent2);
+      flower(c, x + sx * u * 0.02, y + sy * u * 0.1, u * 0.034, rgba(g.accent2, 0.75), g.accent);
+    }
+  } else if (g.frame === 'leafy') {
+    c.lineWidth = lw * 0.6; c.strokeRect(d, d, w - 2 * d, h - 2 * d);
+    branch(c, d, d, 1, 1, u, g); branch(c, w - d, h - d, -1, -1, u, g);
+    branch(c, w - d, d, -1, 1, u * 0.6, g); branch(c, d, h - d, 1, -1, u * 0.6, g);
+  }
+  c.restore();
+}
+
+// đường chia: ── ◆ ──
+function divider(c, x, y, wd, g, u) {
+  c.save();
+  const lg = c.createLinearGradient(x - wd / 2, 0, x + wd / 2, 0);
+  lg.addColorStop(0, rgba(g.accent, 0)); lg.addColorStop(0.5, g.accent); lg.addColorStop(1, rgba(g.accent, 0));
+  c.strokeStyle = lg; c.lineWidth = Math.max(1, u * 0.06);
+  c.beginPath(); c.moveTo(x - wd / 2, y); c.lineTo(x - u * 0.45, y); c.moveTo(x + u * 0.45, y); c.lineTo(x + wd / 2, y); c.stroke();
+  c.fillStyle = g.accent; diamond(c, x, y, u * 0.28);
+  c.fillStyle = g.accent2; diamond(c, x, y, u * 0.12);
+  c.beginPath(); c.arc(x - u * 0.33, y, u * 0.06, 0, 7); c.arc(x + u * 0.33, y, u * 0.06, 0, 7); c.fill();
+  c.restore();
+}
+
+// ---------- chữ ----------
+function wrap2(s) {
+  s = String(s || '').trim();
+  if (!s) return [];
+  if (s.includes('\n')) return s.split('\n').map(x => x.trim()).filter(Boolean);
+  if (s.length <= 44) return [s];
+  const mid = s.length / 2; let best = -1;
+  for (let i = 0; i < s.length; i++) if (s[i] === ' ' && (best < 0 || Math.abs(i - mid) < Math.abs(best - mid))) best = i;
+  return best < 0 ? [s] : [s.slice(0, best), s.slice(best + 1)];
+}
+
+// danh sách dòng ở đơn vị 1 (cỡ chữ tính theo "đơn vị"), stacked = tên xếp 3 dòng
+function textItems(g, stacked) {
+  const tf = g.textFont || 'Cambria', nf = g.nameFont || 'Palatino Linotype';
+  const it = [];
+  const add = (text, size, font, opt = {}) => { if (String(text || '').trim()) it.push({ text: String(text).trim(), size, font, ...opt }); };
+  if (g.monogram && monoText(g)) it.push({ mono: true, text: monoText(g), size: 0.3, gap: 0.03, group: 'top' });
+  add(g.heading, 0.075, `600 {S}px "${tf}", serif`, { ls: 0.32, color: 'accent', gap: 0.03, group: 'top' });
+  if (String(g.heading || '').trim()) it.push({ div: true, size: 0.05, gap: 0.03 });
+  for (const ln of wrap2(g.intro)) add(ln, 0.048, `italic 400 {S}px "${tf}", serif`, { color: 'ink', gap: 0.012, group: 'top' });
+  if (it.length && it[it.length - 1].gap !== undefined && !it[it.length - 1].div) it[it.length - 1].gap = 0.03;
+  const n1 = String(g.name1 || '').trim(), n2 = String(g.name2 || '').trim(), j = String(g.joiner || '').trim();
+  const it0 = g.nameItalic === false ? "" : "italic "; // phông viết tay (web) không cần nghiêng giả
+  const nameFont = `${it0}400 {S}px "${nf}", serif`;
+  if (n1 && n2 && !stacked) add(`${n1} ${j ? j + ' ' : ''}${n2}`, 0.19, nameFont, { name: true, gap: 0.035, group: 'names' });
+  else {
+    add(n1, 0.17, nameFont, { name: true, gap: 0.0, group: 'names' });
+    if (n1 && n2) add(j, 0.085, `${it0}400 {S}px "${nf}", serif`, { color: 'accent', gap: 0.0, group: 'names' });
+    add(n2, 0.17, nameFont, { name: true, gap: 0.035, group: 'names' });
+  }
+  if (String(g.date || '').trim() || String(g.venue || '').trim()) it.push({ div: true, size: 0.05, gap: 0.03 });
+  add(g.date, 0.065, `600 {S}px "${tf}", serif`, { ls: 0.18, color: 'ink', gap: 0.016, group: 'bottom' });
+  add(g.lunar, 0.04, `italic 400 {S}px "${tf}", serif`, { color: 'ink', alpha: 0.85, gap: 0.016, group: 'bottom' });
+  add(g.venue, 0.044, `400 {S}px "${tf}", serif`, { ls: 0.04, color: 'ink', alpha: 0.88, gap: 0.03, group: 'bottom' });
+  const fa = lines(g.family1), fb = lines(g.family2);
+  if (fa.length || fb.length) {
+    if (it.length && !it[it.length - 1].div) it[it.length - 1].gap = 0.03;
+    const A = fa.length ? [String(g.famLabel1 || ''), ...fa] : [], B = fb.length ? [String(g.famLabel2 || ''), ...fb] : [];
+    it.push({ pair: true, a: A, b: B, n: Math.max(A.length, B.length), size: 0.042, font: `400 {S}px "${tf}", serif`, gap: 0.03, group: 'bottom' });
+  }
+  for (const ln of wrap2(g.message)) add(ln, 0.046, `italic 400 {S}px "${tf}", serif`, { color: 'ink', alpha: 0.92, gap: 0.012, group: 'bottom' });
+  if (it.length) it[it.length - 1].gap = 0;
+  while (it.length && it[it.length - 1].div) it.pop();
+  return it;
+}
+const lines = s => String(s || '').split('\n').map(x => x.trim()).filter(Boolean);
+const LH = 1.22;
+function measure(c, items) {
+  let H = 0, W = 0;
+  for (const t of items) {
+    H += t.size * LH + (t.gap || 0);
+    if (t.div) { W = Math.max(W, 0.5); continue; }
+    if (t.mono) { W = Math.max(W, t.size * 0.75 * [...t.text].length); continue; }
+    if (t.pair) {
+      H += t.size * LH * (t.n - 1);
+      c.font = t.font.replace('{S}', '100'); c.letterSpacing = '0px';
+      const mw = arr => Math.max(0, ...arr.map(x => c.measureText(x).width)) / 100 * t.size;
+      W = Math.max(W, t.a.length && t.b.length ? 2 * Math.max(mw(t.a), mw(t.b)) + t.size * 2 : Math.max(mw(t.a), mw(t.b)));
+      continue;
+    }
+    c.font = t.font.replace('{S}', '100'); c.letterSpacing = ((t.ls || 0) * 100) + 'px';
+    W = Math.max(W, c.measureText(t.text).width / 100 * t.size);
+  }
+  c.letterSpacing = '0px';
+  return { W, H };
+}
+function layoutText(c, g, bw, bh) {
+  let best = null;
+  for (const stacked of [false, true]) {
+    const items = textItems(g, stacked);
+    const m = measure(c, items);
+    const S = Math.min(bh / Math.max(0.01, m.H), bw / Math.max(0.01, m.W));
+    if (!best || S > best.S * (stacked ? 1.12 : 1)) best = { items, S, m };
+  }
+  return best;
+}
+const fitS = (c, items, bw, bh) => { if (!items.length) return Infinity; const m = measure(c, items); return Math.min(bh / Math.max(0.01, m.H), bw / Math.max(0.01, m.W)); };
+function vline(c, x, y0, y1, g, u) {
+  const lg = c.createLinearGradient(0, y0, 0, y1);
+  lg.addColorStop(0, rgba(g.accent, 0)); lg.addColorStop(0.5, g.accent); lg.addColorStop(1, rgba(g.accent, 0));
+  c.save(); c.strokeStyle = lg; c.lineWidth = Math.max(1, u * 0.004); c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y1); c.stroke();
+  c.fillStyle = g.accent; diamond(c, x, (y0 + y1) / 2, u * 0.018); c.restore();
+}
+// màn LED rất dài (ngang > 3 lần cao): 3 cột — tiêu đề | tên | ngày, địa điểm
+function paintBanner(c, g, bx, by, bw, bh) {
+  const k = Math.max(0.3, Math.min(1.6, g.textScale || 1)) * 0.96;
+  const gap = bh * 0.25, cw = bw * 0.46, sw = (bw - cw - 2 * gap) / 2;
+  const all = textItems(g, false).filter(t => !t.div);
+  const top = all.filter(t => t.group === 'top'), bot = all.filter(t => t.group === 'bottom');
+  let names = null;
+  for (const st of [false, true]) {
+    const it = textItems(g, st).filter(t => t.group === 'names'), S = fitS(c, it, cw, bh);
+    if (!names || S > names.S * (st ? 1.12 : 1)) names = { it, S };
+  }
+  const Ss = Math.min(fitS(c, top, sw, bh), fitS(c, bot, sw, bh));
+  if (top.length) drawItems(c, g, top, bx, by, sw, bh, Ss * k);
+  drawItems(c, g, names.it, bx + sw + gap, by, cw, bh, names.S * k);
+  if (bot.length) drawItems(c, g, bot, bx + sw + gap * 2 + cw, by, sw, bh, Ss * k);
+  if (top.length) vline(c, bx + sw + gap / 2, by + bh * 0.15, by + bh * 0.85, g, bh);
+  if (bot.length) vline(c, bx + sw + gap * 1.5 + cw, by + bh * 0.15, by + bh * 0.85, g, bh);
+}
+function paintText(c, g, bx, by, bw, bh) {
+  if (bw / bh > 3 && (String(g.name1 || '').trim() || String(g.name2 || '').trim())) { paintBanner(c, g, bx, by, bw, bh); return; }
+  const L = layoutText(c, g, bw, bh);
+  drawItems(c, g, L.items, bx, by, bw, bh, L.S * Math.max(0.3, Math.min(1.6, g.textScale || 1)) * 0.96);
+}
+function drawItems(c, g, items, bx, by, bw, bh, S) {
+  if (!isFinite(S) || S <= 0) return;
+  const L = { items, m: measure(c, items) };
+  let y = by + (bh - L.m.H * S) / 2;
+  const cx = bx + bw / 2, dark = isDark(g);
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  for (const t of L.items) {
+    const fs = t.size * S, lh = fs * LH * (t.pair ? t.n : 1), my = y + lh / 2;
+    if (t.div) divider(c, cx, my, Math.min(bw * 0.6, S * 0.9), g, fs);
+    else if (t.mono) paintMono(c, g, cx, my, fs);
+    else if (t.pair) paintPair(c, g, t, cx, y, fs, dark);
+    else {
+      c.save();
+      c.font = t.font.replace('{S}', String(Math.max(1, fs).toFixed(1)));
+      const ls = (t.ls || 0) * fs; c.letterSpacing = ls + 'px';
+      c.globalAlpha = t.alpha ?? 1;
+      if (t.name) {
+        const gr = c.createLinearGradient(0, my - fs * 0.5, 0, my + fs * 0.5);
+        gr.addColorStop(0, g.accent2); gr.addColorStop(0.55, g.accent); gr.addColorStop(1, g.accent2);
+        c.fillStyle = gr;
+        c.shadowColor = dark ? 'rgba(0,0,0,0.55)' : rgba(g.accent, 0.25); c.shadowBlur = fs * 0.08; c.shadowOffsetY = fs * 0.02;
+      } else {
+        c.fillStyle = t.color === 'accent' ? g.accent : g.ink;
+        if (dark) { c.shadowColor = 'rgba(0,0,0,0.5)'; c.shadowBlur = fs * 0.12; }
+      }
+      c.fillText(t.text, cx + ls / 2, my);
+      c.restore();
+    }
+    y += lh + (t.gap || 0) * S;
+  }
+}
+
+// ---------- ảnh cưới ----------
+function shapePath(c, shape, x, y, w, h) {
+  c.beginPath();
+  if (shape === 'circle') c.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2);
+  else if (shape === 'arch') { const r = w / 2; c.moveTo(x, y + h); c.lineTo(x, y + r); c.arc(x + r, y + r, r, Math.PI, 0); c.lineTo(x + w, y + h); c.closePath(); }
+  else c.roundRect(x, y, w, h, Math.min(w, h) * 0.06);
+}
+function paintPhoto(c, img, g, x, y, w, h) {
+  const u = Math.min(w, h);
+  c.save(); shapePath(c, g.photoShape, x, y, w, h); c.clip();
+  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, k = Math.max(w / iw, h / ih);
+  c.drawImage(img, x + (w - iw * k) / 2, y + (h - ih * k) / 2, iw * k, ih * k);
+  c.restore();
+  c.save(); c.strokeStyle = goldStroke(c, g, x, y, x + w, y + h);
+  c.lineWidth = Math.max(2, u * 0.018); shapePath(c, g.photoShape, x, y, w, h); c.stroke();
+  const o = u * 0.035; c.lineWidth = Math.max(1, u * 0.005); shapePath(c, g.photoShape, x - o, y - o, w + 2 * o, h + 2 * o); c.stroke();
+  c.restore();
+}
+
+// Vẽ toàn bộ phần tĩnh
+function paintWeddingStatic(c, w, h, g, photo) {
+  c.save();
+  c.clearRect(0, 0, w, h);
+  paintBackground(c, w, h, g);
+  if (g.frame && g.frame !== 'none') paintFrame(c, w, h, g);
+  const u = Math.min(w, h);
+  const inset = g.frame === 'none' ? u * 0.07 : u * 0.12;
+  let bx = inset, by = inset, bw = w - 2 * inset, bh = h - 2 * inset;
+  // mưa bụi sao: chừa phần dưới cho đám sao lấp lánh (như sân khấu thật)
+  if (g.particles === 'stardust' && w / h < 3) { by = h * 0.06; bh = h * 0.58; }
+  if (photo) {
+    const pw = g.photoShape === 'circle' ? 1 : 0.8; // tỉ lệ rộng / cao của khung ảnh
+    if (w / h >= 1.3) {
+      const ph = Math.min(bh * 0.92, bw * 0.4 / pw), pww = ph * pw;
+      const left = g.photoSide !== 'right';
+      const px = left ? bx + bw * 0.22 - pww / 2 : bx + bw * 0.78 - pww / 2;
+      paintPhoto(c, photo, g, Math.max(bx, Math.min(bx + bw - pww, px)), by + (bh - ph) / 2, pww, ph);
+      const gap = u * 0.04;
+      if (left) { const nx = Math.max(bx, Math.min(bx + bw - pww, px)) + pww + gap; bw = bx + bw - nx; bx = nx; }
+      else { bw = Math.max(bx, Math.min(bx + bw - pww, px)) - gap - bx; }
+    } else {
+      const ph = Math.min(bh * 0.4, bw * 0.62 / pw), pww = ph * pw;
+      paintPhoto(c, photo, g, bx + (bw - pww) / 2, by, pww, ph);
+      by += ph + u * 0.05; bh -= ph + u * 0.05;
+    }
+  }
+  if (bw > 4 && bh > 4) paintText(c, g, bx, by, bw, bh);
+  c.restore();
+}
+
+// ---------- hạt chuyển động ----------
+const sprites = new Map();
+function sprite(type, col, px) {
+  px = Math.max(6, Math.round(px));
+  const key = type + col + px;
+  let s = sprites.get(key); if (s) return s;
+  if (sprites.size > 64) sprites.clear();
+  s = document.createElement('canvas'); s.width = s.height = px * 2;
+  const c = s.getContext('2d'), m = px;
+  if (type === 'petals') {
+    const gr = c.createLinearGradient(0, m - px * 0.8, 0, m + px * 0.8); gr.addColorStop(0, '#ffffff'); gr.addColorStop(1, col);
+    c.fillStyle = gr; c.beginPath(); c.moveTo(m, m + px * 0.8);
+    c.bezierCurveTo(m - px * 0.9, m + px * 0.1, m - px * 0.5, m - px * 0.8, m, m - px * 0.45);
+    c.bezierCurveTo(m + px * 0.5, m - px * 0.8, m + px * 0.9, m + px * 0.1, m, m + px * 0.8); c.fill();
+  } else if (type === 'leaves') {
+    c.fillStyle = col; c.beginPath(); c.moveTo(m - px * 0.85, m); c.quadraticCurveTo(m, m - px * 0.55, m + px * 0.85, m); c.quadraticCurveTo(m, m + px * 0.55, m - px * 0.85, m); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = Math.max(1, px * 0.06); c.beginPath(); c.moveTo(m - px * 0.8, m); c.lineTo(m + px * 0.8, m); c.stroke();
+  } else if (type === 'hearts') {
+    c.fillStyle = col; c.beginPath(); const r = px * 0.75;
+    c.moveTo(m, m + r * 0.9); c.bezierCurveTo(m - r * 1.3, m, m - r * 0.7, m - r * 1.05, m, m - r * 0.4);
+    c.bezierCurveTo(m + r * 0.7, m - r * 1.05, m + r * 1.3, m, m, m + r * 0.9); c.fill();
+  } else if (type === 'bokeh') {
+    const gr = c.createRadialGradient(m, m, 0, m, m, px); gr.addColorStop(0, rgba(col, 0.55)); gr.addColorStop(0.75, rgba(col, 0.32)); gr.addColorStop(0.92, rgba(col, 0.5)); gr.addColorStop(1, rgba(col, 0));
+    c.fillStyle = gr; c.beginPath(); c.arc(m, m, px, 0, Math.PI * 2); c.fill();
+  } else if (type === 'sparkle') {
+    const gr = c.createRadialGradient(m, m, 0, m, m, px * 0.5); gr.addColorStop(0, rgba(col, 0.9)); gr.addColorStop(1, rgba(col, 0));
+    c.fillStyle = gr; c.fillRect(0, 0, px * 2, px * 2);
+    c.fillStyle = '#ffffff'; c.beginPath();
+    c.moveTo(m, m - px); c.quadraticCurveTo(m, m, m + px, m); c.quadraticCurveTo(m, m, m, m + px); c.quadraticCurveTo(m, m, m - px, m); c.quadraticCurveTo(m, m, m, m - px); c.fill();
+  } else { // gold
+    const gr = c.createRadialGradient(m, m, 0, m, m, px); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.25, rgba(col, 0.95)); gr.addColorStop(1, rgba(col, 0));
+    c.fillStyle = gr; c.beginPath(); c.arc(m, m, px, 0, Math.PI * 2); c.fill();
+  }
+  sprites.set(key, s);
+  return s;
+}
+
+function paintWeddingParticles(c, w, h, g, t) {
+  const type = g.particles;
+  if (g.meteors) paintMeteors(c, w, h, g, t);
+  if (!type || type === 'none') return;
+  const u = Math.min(w, h), area = Math.max(0.4, Math.min(2.5, (w * h) / (1920 * 1080)));
+  if (type === 'stardust') { paintStardust(c, w, h, g, t); return; }
+  if (type === 'galaxy') { paintGalaxyStars(c, w, h, g, t); return; }
+  const base = { petals: 34, leaves: 26, hearts: 22, bokeh: 26, sparkle: 46, gold: 70 }[type] || 30;
+  const n = Math.round(base * area * Math.max(0, g.density ?? 1));
+  const sz = { petals: 0.022, leaves: 0.026, hearts: 0.018, bokeh: 0.032, sparkle: 0.016, gold: 0.006 }[type] * u * (g.psize || 1);
+  const sp = g.pspeed ?? 1, col = g.pcolor || g.accent2;
+  const spr = sprite(type, col, sz);
+  const half = spr.width / 2;
+  c.save();
+  for (let i = 0; i < n; i++) {
+    const r1 = hash(i, 1), r2 = hash(i, 2), r3 = hash(i, 3), r4 = hash(i, 4), r5 = hash(i, 5);
+    const k = 0.55 + r3 * 0.9; // kích thước riêng từng hạt
+    let x, y, rot = 0, sx = 1, a = 1;
+    if (type === 'sparkle') {
+      x = r1 * w + Math.sin(t * 0.2 + r4 * 6.3) * u * 0.02; y = r2 * h + Math.cos(t * 0.17 + r5 * 6.3) * u * 0.02;
+      a = Math.pow(Math.max(0, Math.sin(t * sp * (0.7 + r3 * 1.4) + r4 * 6.283)), 3);
+      if (a < 0.02) continue;
+    } else {
+      const rising = type === 'hearts' || type === 'bokeh';
+      const v = (type === 'bokeh' ? 0.018 : type === 'gold' ? 0.07 : 0.055) * (0.6 + r4 * 0.8) * sp; // phần chiều cao / giây
+      const m = sz * 2 / h;
+      let p = (r2 + t * v) % 1; p = p * (1 + 2 * m) - m;
+      y = (rising ? 1 - p : p) * h;
+      x = r1 * w + Math.sin(t * sp * (0.35 + r3 * 0.5) + r5 * 6.283) * u * (type === 'bokeh' ? 0.03 : 0.06);
+      if (type === 'petals' || type === 'leaves') { rot = r5 * 6.283 + t * sp * (r3 - 0.5) * 2.2; sx = Math.cos(t * sp * (0.8 + r4) + r1 * 6.283); }
+      if (type === 'hearts') { rot = Math.sin(t * sp + r5 * 6) * 0.35; a = 0.55 + 0.35 * r5; }
+      if (type === 'bokeh') a = 0.2 + 0.4 * Math.pow(Math.sin(t * 0.4 * sp + r5 * 6.283) * 0.5 + 0.5, 2);
+      if (type === 'gold') a = 0.5 + 0.5 * Math.abs(Math.sin(t * 2 * sp + r5 * 6.283));
+    }
+    c.globalAlpha = a;
+    c.setTransform(k * sx, 0, 0, k, x, y);
+    if (rot) c.rotate(rot);
+    c.drawImage(spr, -half, -half);
+  }
+  c.restore();
+}
+
+// Mưa bụi sao: rèm hạt sáng li ti rơi từ trên (dày ở trên, thưa dần), đám sao lấp lánh dày đặc ở dưới
+function paintStardust(c, w, h, g, t) {
+  const u = Math.min(w, h), area = Math.max(0.5, Math.min(2.5, (w * h) / (1920 * 1080)));
+  const dens = Math.max(0, g.density ?? 1), sp = g.pspeed ?? 1, col = g.pcolor || '#ffffff';
+  const spr = sprite('gold', col, u * 0.006 * (g.psize || 1)), half = spr.width / 2;
+  c.save(); c.globalCompositeOperation = 'lighter';
+  const nFall = Math.round(380 * area * dens);
+  for (let i = 0; i < nFall; i++) {
+    const r1 = hash(i, 11), r2 = hash(i, 12), r3 = hash(i, 13), r4 = hash(i, 14);
+    const p = (r2 + t * (0.04 + r3 * 0.07) * sp) % 1; // 0 → 1: rơi từ đỉnh xuống ~72% chiều cao
+    const y = p * h * 0.72, x = r1 * w + Math.sin(t * 0.6 + r4 * 6.283) * u * 0.006;
+    const tw = 0.5 + 0.5 * Math.sin(t * (3 + r4 * 5) + r1 * 40);
+    const a = Math.pow(1 - p, 1.6) * (0.35 + 0.65 * tw);
+    if (a < 0.03) continue;
+    const k = 0.4 + r4 * 0.9;
+    c.globalAlpha = a; c.setTransform(k, 0, 0, k, x, y); c.drawImage(spr, -half, -half);
+  }
+  // đám sao phía dưới: hình elip rộng, dày ở giữa
+  const nPool = Math.round(560 * area * dens);
+  const cy = h * 0.8, rx = w * 0.46, ry = h * 0.12;
+  for (let i = 0; i < nPool; i++) {
+    const r1 = hash(i, 21), r2 = hash(i, 22), r3 = hash(i, 23), r4 = hash(i, 24);
+    const ang = r1 * 6.283, rad = Math.pow(r2, 0.7);
+    const x = w / 2 + Math.cos(ang) * rad * rx + Math.sin(t * 0.3 * sp + r3 * 6) * u * 0.01;
+    const y = cy + Math.sin(ang) * rad * ry + Math.cos(t * 0.25 * sp + r4 * 6) * u * 0.006;
+    const tw = Math.pow(0.5 + 0.5 * Math.sin(t * sp * (1.5 + r3 * 4) + r4 * 6.283), 2);
+    const a = (1 - rad * 0.7) * (0.25 + 0.75 * tw);
+    if (a < 0.04) continue;
+    const k = 0.35 + r3 * (1.2 - rad * 0.6);
+    c.globalAlpha = a; c.setTransform(k, 0, 0, k, x, y); c.drawImage(spr, -half, -half);
+  }
+  // quầng sáng mờ của đám sao
+  c.setTransform(1, 0, 0, ry / rx, 0, cy - cy * ry / rx);
+  c.globalAlpha = 0.55 + 0.1 * Math.sin(t * 0.8);
+  const gr = c.createRadialGradient(w / 2, cy, 0, w / 2, cy, rx);
+  gr.addColorStop(0, rgba(col, 0.18)); gr.addColorStop(1, rgba(col, 0));
+  c.fillStyle = gr; c.fillRect(w / 2 - rx, cy - rx, rx * 2, rx * 2);
+  c.restore();
+}
+
+
+// ================== Trang tạo mẫu ==================
+(() => {
+  const $ = id => document.getElementById(id);
+  // mã nguồn trang lúc vừa tải (để xuất trang trình chiếu offline)
+  const SRC = '<!doctype html>\n' + document.documentElement.outerHTML;
+  const PRESET = window.__PRESET || null;
+  const NAME_FONTS = [['Great Vibes', 'Great Vibes (viết tay)', false], ['Dancing Script', 'Dancing Script (viết tay)', false], ['Playfair Display', 'Playfair nghiêng', true], ['Cormorant Garamond', 'Cormorant nghiêng', true]];
+  const TEXT_FONTS = [['Cormorant Garamond', 'Cormorant Garamond'], ['Playfair Display', 'Playfair Display'], ['Be Vietnam Pro', 'Be Vietnam Pro']];
+  const SIZES = [['1920x1080', 'Full HD 16:9 · 1920 × 1080'], ['3840x2160', '4K 16:9 · 3840 × 2160'], ['2560x1080', 'Màn rộng 21:9 · 2560 × 1080'], ['3840x1080', 'LED dài · 3840 × 1080'], ['1920x540', 'LED dài · 1920 × 540'], ['1440x1080', 'Máy chiếu 4:3 · 1440 × 1080'], ['1080x1920', 'Dọc 9:16 · 1080 × 1920'], ['1080x1440', 'Standee 3:4 · 1080 × 1440'], ['1080x1080', 'Vuông · 1080 × 1080'], ['custom', 'Tự nhập kích thước LED…']];
+  const webFonts = { nameFont: 'Great Vibes', nameItalic: false, textFont: 'Cormorant Garamond' };
+  const SAVE_KEYS = [...THEME_KEYS, 'heading', 'mono', 'intro', 'name1', 'joiner', 'name2', 'date', 'lunar', 'venue', 'family1', 'family2', 'famLabel1', 'famLabel2', 'message', 'photoShape', 'photoSide', 'density', 'pspeed', 'psize', 'textScale', 'nameItalic', 'story', 'storySecs'];
+  let theme = 'starlight', scene = 'main', size = '1920x1080', custom = [3840, 1152], dateISO = '2026-03-31', autoLunar = true;
+  let g = { kind: 'wedding', ...weddingDefaults(theme, scene), ...webFonts, name1: 'Minh Hoàng', name2: 'Phương Anh', date: '31 · 03 · 2026', venue: '', story: false, storySecs: 8 };
+  g.lunar = lunarText(g.date);
+  let photo = null, photoData = '';
+
+  // ---- nạp cấu hình: trang offline (__PRESET) hoặc link chia sẻ (#d=...) ----
+  const applyState = st => {
+    if (!st || typeof st !== 'object') return;
+    if (WEDDING_THEMES[st.theme]) theme = st.theme;
+    if (WEDDING_SCENES[st.scene]) scene = st.scene;
+    if (st.size) size = st.size;
+    if (Array.isArray(st.custom)) custom = st.custom;
+    if (st.dateISO) dateISO = st.dateISO;
+    if (st.autoLunar !== undefined) autoLunar = !!st.autoLunar;
+    for (const k of SAVE_KEYS) if (st.g && st.g[k] !== undefined) g[k] = st.g[k];
+    if (st.photo) { photoData = st.photo; const img = new Image(); img.onload = () => { photo = img; g.photoId = 'web'; changed(); syncForm(); }; img.src = st.photo; }
+  };
+  const encodeState = withPhoto => {
+    const st = { theme, scene, size, custom, dateISO, autoLunar, g: Object.fromEntries(SAVE_KEYS.map(k => [k, g[k]])) };
+    if (withPhoto && photoData) st.photo = photoData;
+    return st;
+  };
+  const b64 = s => btoa(unescape(encodeURIComponent(s))), unb64 = s => decodeURIComponent(escape(atob(s)));
+  if (PRESET) applyState(PRESET);
+  else if (/^#d=/.test(location.hash)) { try { applyState(JSON.parse(unb64(decodeURIComponent(location.hash.slice(3))))); } catch { /* link hỏng: dùng mặc định */ } }
+
+  const opt = (sel, list, cur) => { sel.innerHTML = ''; for (const [v, t] of list) { const o = document.createElement('option'); o.value = v; o.textContent = t; if (String(v) === String(cur)) o.selected = true; sel.append(o); } };
+  opt($('scene'), Object.entries(WEDDING_SCENES).map(([k, s]) => [k, s.name]), scene);
+  opt($('frame'), WEDDING_FRAMES, g.frame);
+  opt($('particles'), WEDDING_PARTICLES, g.particles);
+  opt($('photoShape'), PHOTO_SHAPES.map(([v, t]) => [v, 'Khung ' + t.toLowerCase()]), g.photoShape);
+  opt($('nameFont'), NAME_FONTS.map(([v, t]) => [v, t]), g.nameFont);
+  opt($('textFont'), TEXT_FONTS, g.textFont);
+  opt($('size'), SIZES, size);
+  $('cw').value = custom[0]; $('ch').value = custom[1]; $('dateISO').value = dateISO; $('autoLunar').checked = autoLunar;
+
+  const outSize = () => {
+    if (size === 'custom') return [Math.max(64, Math.min(8192, +$('cw').value || 1920)), Math.max(64, Math.min(8192, +$('ch').value || 1080))];
+    return size.split('x').map(Number);
+  };
+
+  // ---- đồng bộ ô nhập với g ----
+  const fields = [...document.querySelectorAll('[data-k]')];
+  function syncForm() {
+    for (const el of fields) {
+      const k = el.dataset.k;
+      if (el.type === 'checkbox') el.checked = !!g[k];
+      else if (document.activeElement !== el && el.value !== String(g[k] ?? '')) el.value = g[k] ?? '';
+    }
+    $('nameFont').value = g.nameFont; $('textFont').value = g.textFont; $('scene').value = scene; $('size').value = size;
+    $('monoRow').style.display = g.monogram ? '' : 'none';
+    $('storyRow').style.display = $('storyHint').style.display = g.story ? '' : 'none';
+    $('lunar').disabled = $('autoLunar').checked;
+    $('photoSide').disabled = !photo; $('photoShape').disabled = !photo; $('photoClear').disabled = !photo;
+    const [w, h] = outSize(); $('customSize').style.display = size === 'custom' ? '' : 'none';
+    $('photoSide').style.display = w / h >= 1.3 ? '' : 'none';
+    const chips = $('headChips'); chips.innerHTML = '';
+    for (const t of [...HEADING_PRESETS, '']) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (g.heading === t ? ' on' : ''); b.textContent = t || 'Không tiêu đề';
+      b.onclick = () => { g.heading = t; changed(); syncForm(); }; chips.append(b);
+    }
+  }
+  for (const el of fields) {
+    el.addEventListener('input', () => {
+      const k = el.dataset.k;
+      g[k] = el.type === 'checkbox' ? el.checked : el.dataset.num !== undefined ? parseFloat(el.value) : el.value;
+      if (k === 'date' && autoLunar) g.lunar = lunarText(g.date);
+      if (['monogram', 'heading', 'story', 'date'].includes(k)) syncForm();
+      changed();
+    });
+  }
+  const fmtDate = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? `${m[3]} · ${m[2]} · ${m[1]}` : ''; };
+  $('dateISO').onchange = () => { dateISO = $('dateISO').value; const s = fmtDate(dateISO); if (s) { g.date = s; if (autoLunar) g.lunar = lunarText(s); } changed(); syncForm(); };
+  $('autoLunar').onchange = () => { autoLunar = $('autoLunar').checked; if (autoLunar) g.lunar = lunarText(g.date); changed(); syncForm(); };
+  $('scene').onchange = () => { scene = $('scene').value; const s = WEDDING_SCENES[scene]; g.heading = WEDDING_THEMES[theme].noHeading && scene === 'main' ? '' : s.heading; g.intro = s.intro; g.message = s.message; changed(); syncForm(); };
+  $('nameFont').onchange = async () => { const f = NAME_FONTS.find(x => x[0] === $('nameFont').value); g.nameFont = f[0]; g.nameItalic = f[2]; await fontsReady(); changed(); };
+  $('textFont').onchange = async () => { g.textFont = $('textFont').value; await fontsReady(); changed(); };
+  $('size').onchange = () => { size = $('size').value; syncForm(); resizeView(); changed(); };
+  $('cw').onchange = $('ch').onchange = () => { custom = [+$('cw').value, +$('ch').value]; resizeView(); changed(); syncForm(); };
+  $('photo').onchange = () => {
+    const f = $('photo').files[0]; if (!f) return;
+    const img = new Image();
+    img.onload = () => {
+      // thu ảnh về tối đa 1600px để link / tệp offline nhẹ
+      const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      photoData = c.toDataURL('image/jpeg', 0.88);
+      const im2 = new Image(); im2.onload = () => { photo = im2; g.photoId = 'web'; changed(); syncForm(); }; im2.src = photoData;
+      URL.revokeObjectURL(img.src);
+    };
+    img.src = URL.createObjectURL(f);
+  };
+  $('photoClear').onclick = () => { photo = null; photoData = ''; g.photoId = ''; $('photo').value = ''; changed(); syncForm(); };
+
+  // ---- chọn mẫu ----
+  const thumbs = [];
+  const buildThemes = () => {
+    const box = $('themes'); box.innerHTML = ''; thumbs.length = 0;
+    for (const [id, t] of Object.entries(WEDDING_THEMES)) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'theme' + (id === theme ? ' on' : ''); b.title = t.name;
+      const c = document.createElement('canvas'); c.width = 320; c.height = 180;
+      const s = document.createElement('span'); s.textContent = t.name;
+      b.append(c, s); box.append(b); thumbs.push([id, c]);
+      b.onclick = () => {
+        theme = id; box.querySelectorAll('.theme').forEach(x => x.classList.remove('on')); b.classList.add('on');
+        for (const k of THEME_KEYS) if (k !== 'nameFont' && k !== 'textFont') g[k] = t[k] ?? false;
+        if (t.noHeading && scene === 'main') g.heading = '';
+        else if (!g.heading) g.heading = WEDDING_SCENES[scene].heading;
+        changed(); syncForm();
+      };
+    }
+    drawThumbs();
+  };
+  function drawThumbs() {
+    for (const [id, c] of thumbs) {
+      const tg = { kind: 'wedding', ...weddingDefaults(id, 'main'), ...webFonts, nameFont: g.nameFont, nameItalic: g.nameItalic, name1: g.name1, name2: g.name2, date: g.date, venue: '' };
+      const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0);
+      paintWeddingStatic(x, 320, 180, tg, null); paintWeddingParticles(x, 320, 180, tg, 2.3);
+    }
+  }
+
+  // ---- thước phim: các cảnh nối tiếp, chuyển mờ dần ----
+  const has = v => String(v || '').trim() !== '';
+  const stagesOf = gg => {
+    if (!gg.story) return [gg];
+    const st = [{ ...gg, family1: '', family2: '', message: '' }];
+    if (has(gg.family1) || has(gg.family2)) st.push({ ...gg, intro: '', lunar: '', venue: '', message: '', monogram: false, heading: '' });
+    if (has(gg.message)) st.push({ ...gg, heading: '', intro: '', date: '', lunar: '', venue: '', family1: '', family2: '' });
+    return st;
+  };
+  // vẽ một khung hình tại thời điểm t (giây) vào ctx — dùng chung cho xem trước, trình chiếu và quay video
+  const FADE = 1.2;
+  let fontGen = 0;
+  function makeRenderer() {
+    let key = '', caches = [];
+    return (ctx, w, h, t) => {
+      const k = JSON.stringify([g, w, h, !!photo, fontGen]);
+      const st = stagesOf(g);
+      if (k !== key) {
+        key = k;
+        caches = st.map(sg => { const c = document.createElement('canvas'); c.width = w; c.height = h; paintWeddingStatic(c.getContext('2d'), w, h, sg, photo); return c; });
+      }
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+      if (caches.length === 1) ctx.drawImage(caches[0], 0, 0);
+      else {
+        const per = Math.max(3, g.storySecs || 8), n = caches.length, cyc = t / per, i = Math.floor(cyc) % n, f = (cyc - Math.floor(cyc)) * per;
+        ctx.drawImage(caches[i], 0, 0);
+        if (f > per - FADE) { ctx.globalAlpha = (f - (per - FADE)) / FADE; ctx.drawImage(caches[(i + 1) % n], 0, 0); ctx.globalAlpha = 1; }
+      }
+      if (g.anim !== false) paintWeddingParticles(ctx, w, h, g, t);
+    };
+  }
+
+  // ---- xem trước / trình chiếu chạy liên tục ----
+  const view = $('view'), vx = view.getContext('2d'), stage = view.parentElement;
+  const drawView = makeRenderer();
+  let thumbTimer = 0, t0 = performance.now();
+  const isFull = () => document.fullscreenElement === stage || document.body.classList.contains('play');
+  function resizeView() {
+    const [w, h] = outSize();
+    // toàn màn hình: vẽ đúng độ phân giải màn (nét trên LED); bình thường: thu nhỏ cho nhẹ
+    const dpr = window.devicePixelRatio || 1;
+    const k = isFull() ? Math.min(screen.width * dpr / w, screen.height * dpr / h, 4096 / Math.max(w, h)) : Math.min(1, 1600 / w, 900 / h);
+    view.width = Math.max(32, Math.round(w * k)); view.height = Math.max(32, Math.round(h * k));
+  }
+  function changed() { clearTimeout(thumbTimer); thumbTimer = setTimeout(drawThumbs, 250); }
+  const frame = () => { drawView(vx, view.width, view.height, (performance.now() - t0) / 1000); requestAnimationFrame(frame); };
+  document.addEventListener('fullscreenchange', () => { resizeView(); });
+  addEventListener('resize', () => { if (isFull()) resizeView(); });
+  $('present').onclick = () => { t0 = performance.now(); (stage.requestFullscreen ? stage.requestFullscreen() : Promise.reject()).catch(() => {}); };
+
+  // ---- link chia sẻ & trang offline ----
+  const toast = msg => { const b = document.activeElement; const old = b && b.textContent; if (b && b.tagName === 'BUTTON') { b.textContent = msg; setTimeout(() => { b.textContent = old; }, 1800); } };
+  $('share').onclick = async () => {
+    const url = location.href.split('#')[0] + '#d=' + encodeURIComponent(b64(JSON.stringify(encodeState(false))));
+    try { await navigator.clipboard.writeText(url); toast('Đã sao chép link'); } catch { prompt('Sao chép link này:', url); }
+    history.replaceState(null, '', url);
+  };
+  // nhúng phông web vào tệp (dạng base64) để chạy không cần mạng
+  async function inlineFonts() {
+    const link = document.querySelector('link[rel=stylesheet][href*="fonts.googleapis"]');
+    if (!link) return '';
+    const fams = new Set([g.nameFont, g.textFont]);
+    let css = await (await fetch(link.href)).text();
+    const blocks = css.split('}').filter(b => [...fams].some(f => b.includes(`'${f}'`) || b.includes(`"${f}"`)));
+    const out = [];
+    for (let b of blocks) {
+      const m = /url\((https:[^)]+)\)/.exec(b); if (!m) continue;
+      const buf = await (await fetch(m[1])).arrayBuffer();
+      let bin = ''; const u8 = new Uint8Array(buf); for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+      out.push(b.replace(m[1], 'data:font/woff2;base64,' + btoa(bin)) + '}');
+    }
+    return out.join('\n');
+  }
+  $('offline').onclick = async () => {
+    const btn = $('offline'), old = btn.textContent; btn.disabled = true; btn.textContent = 'Đang đóng gói…';
+    try {
+      let fontsCss = '';
+      try { fontsCss = await inlineFonts(); } catch { /* không tải được phông: tệp vẫn chạy, dùng phông có sẵn của máy */ }
+      const preset = JSON.stringify({ ...encodeState(true), play: true }).replace(/</g, '\\u003c');
+      const html = SRC.replace('</head>', `<style>${fontsCss}</style>\n<script>window.__PRESET = ${preset};<\/script>\n</head>`);
+      save(new Blob([html], { type: 'text/html' }), fileBase() + '-trinh-chieu.html');
+    } finally { btn.disabled = false; btn.textContent = old; }
+  };
+
+  // ---- tải về ảnh / video ----
+  const slug = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
+  function fileBase() { const [w, h] = outSize(); return `nen-cuoi-${slug(g.name1) || 'chu-re'}-${slug(g.name2) || 'co-dau'}-${w}x${h}`; }
+  function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 120000); }
+  $('dlPng').onclick = () => {
+    const [w, h] = outSize();
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d');
+    paintWeddingStatic(x, w, h, stagesOf(g)[0], photo);
+    if (g.anim !== false) paintWeddingParticles(x, w, h, g, (performance.now() - t0) / 1000);
+    c.toBlob(b => save(b, fileBase() + '.png'), 'image/png');
+  };
+  const pickMime = () => ['video/mp4;codecs=avc1.640033', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
+  if (!pickMime()) { $('dlVid').disabled = true; $('vidHint').textContent = 'Trình duyệt này không quay được video, hãy dùng Chrome hoặc Edge trên máy tính.'; }
+  $('dlVid').onclick = async () => {
+    let [w, h] = outSize();
+    const k = Math.min(1, 3840 / Math.max(w, h)); w = Math.round(w * k / 2) * 2; h = Math.round(h * k / 2) * 2;
+    const mime = pickMime();
+    // thước phim: quay trọn số cảnh; không thì theo độ dài đã chọn
+    const st = stagesOf(g), secs = st.length > 1 ? st.length * Math.max(3, g.storySecs || 8) : +$('vidLen').value;
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d'), draw = makeRenderer();
+    const rec = new MediaRecorder(c.captureStream(30), { mimeType: mime, videoBitsPerSecond: Math.min(40e6, Math.max(8e6, w * h * 30 * 0.12)) });
+    const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    const done = new Promise(r => { rec.onstop = r; });
+    const btn = $('dlVid'), bar = $('bar'), fill = bar.firstElementChild;
+    btn.disabled = true; $('dlPng').disabled = true; bar.style.display = 'block';
+    const s0 = performance.now();
+    draw(x, w, h, 0); rec.start(1000);
+    await new Promise(res => {
+      const tick = () => {
+        const el = (performance.now() - s0) / 1000;
+        draw(x, w, h, el); fill.style.width = Math.min(100, el / secs * 100) + '%';
+        btn.textContent = `Đang quay… ${Math.max(0, Math.ceil(secs - el))} giây`;
+        if (el >= secs) res(); else requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    rec.stop(); await done;
+    save(new Blob(chunks, { type: mime.split(';')[0] }), fileBase() + (mime.startsWith('video/mp4') ? '.mp4' : '.webm'));
+    btn.disabled = false; $('dlPng').disabled = false; btn.textContent = 'Tải video'; bar.style.display = 'none'; fill.style.width = '0';
+  };
+
+  // ---- phông web: chờ tải xong rồi vẽ ----
+  async function fontsReady() {
+    const sample = 'Minh Hoàng & Phương Anh ấơưđ';
+    try { await Promise.all([g.nameFont, g.textFont].map(f => document.fonts.load(`40px "${f}"`, sample))); await document.fonts.ready; } catch { /* dùng phông dự phòng */ }
+    fontGen++; // phông vừa tải xong: vẽ lại bộ đệm
+  }
+  const preload = () => { for (const [f] of [...NAME_FONTS, ...TEXT_FONTS]) document.fonts.load(`40px "${f}"`, 'ấơưđ').catch(() => {}); };
+
+  // ---- trang trình chiếu offline: chỉ hiện màn hình, bấm để toàn màn hình ----
+  if (PRESET && PRESET.play) {
+    document.body.classList.add('play');
+    $('playgate').onclick = () => { document.body.classList.add('live'); t0 = performance.now(); stage.requestFullscreen && stage.requestFullscreen().catch(() => {}); resizeView(); };
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) document.body.classList.remove('live'); });
+  }
+
+  resizeView(); syncForm(); if (!PRESET || !PRESET.play) buildThemes();
+  fontsReady().then(() => { g = { ...g }; changed(); preload(); });
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
