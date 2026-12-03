@@ -142,6 +142,7 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 0 16
           <div class="row"><label for="textFont">Phông chữ</label><select id="textFont"></select></div>
           <div class="row"><label for="textScale">Cỡ chữ</label><input type="range" id="textScale" data-k="textScale" data-num min="0.5" max="1.4" step="0.01"></div>
           <div class="row"><label for="frame">Khung</label><select id="frame" data-k="frame"></select></div>
+          <div class="row"><label for="bgfx">Hoa văn nền</label><select id="bgfx" data-k="bgfx"></select></div>
           <div class="row"><label for="particles">Hiệu ứng</label><select id="particles" data-k="particles"></select></div>
           <div class="row"><label for="density">Mật độ</label><input type="range" id="density" data-k="density" data-num min="0" max="3" step="0.05"></div>
           <div class="row"><label for="pspeed">Tốc độ</label><input type="range" id="pspeed" data-k="pspeed" data-num min="0" max="3" step="0.05"></div>
@@ -210,6 +211,15 @@ const WEDDING_THEMES = {
   ivory: { name: 'Trắng ngà tối giản', bg1: '#fffdf8', bg2: '#e8dfcd', ink: '#4a4237', accent: '#9c7b43', accent2: '#c9aa70', pcolor: '#d4b77c', frame: 'thin', particles: 'sparkle', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
   lavender: { name: 'Tím lavender mộng mơ', bg1: '#6d4f98', bg2: '#1f1036', ink: '#f7efff', accent: '#e3c2ff', accent2: '#ffffff', pcolor: '#f0dcff', frame: 'floral', particles: 'sparkle', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
   emerald: { name: 'Xanh ngọc – vàng', bg1: '#0f5a4c', bg2: '#03201b', ink: '#f2ead2', accent: '#d6b058', accent2: '#fbe8b0', pcolor: '#f5d98c', frame: 'deco', particles: 'gold', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  satin: { name: 'Lụa satin champagne', bg1: '#f7ecdd', bg2: '#cfb18b', ink: '#4d3a26', accent: '#93703e', accent2: '#d2ad6e', pcolor: '#fff6e2', frame: 'thin', particles: 'sparkle', bgfx: 'satin', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  burgundy: { name: 'Đỏ rượu vang – nhung lụa', bg1: '#76172b', bg2: '#1f0309', ink: '#f8e8d0', accent: '#d8ae62', accent2: '#fbe4aa', pcolor: '#f3cf86', frame: 'arch', particles: 'gold', bgfx: 'satin', watermark: false, monogram: true, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  fairy: { name: 'Đèn dây vàng ấm (tiệc ngoài trời)', bg1: '#2c1e12', bg2: '#060302', ink: '#fff2db', accent: '#f0c27a', accent2: '#fff0c8', pcolor: '#ffc96e', frame: 'none', particles: 'fairy', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  fireworks: { name: 'Pháo hoa rực rỡ', bg1: '#1b1236', bg2: '#020109', ink: '#fff6e6', accent: '#f4c766', accent2: '#fff3cf', pcolor: '#ffd27a', frame: 'none', particles: 'fireworks', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  dustyblue: { name: 'Xanh dusty blue – màu nước', bg1: '#f3f7fb', bg2: '#a9bfd4', ink: '#2c4460', accent: '#4c6d92', accent2: '#89a5c4', pcolor: '#ffffff', frame: 'floral', particles: 'petals', bgfx: 'watercolor', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  peach: { name: 'Hoa đào xuân', bg1: '#fff9f4', bg2: '#f5d2cf', ink: '#73283a', accent: '#b23d50', accent2: '#e9808f', pcolor: '#f49aa9', frame: 'peach', particles: 'blossom', bgfx: 'watercolor', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  boho: { name: 'Boho đất nung – cổng vòm', bg1: '#f6e9db', bg2: '#d39a76', ink: '#59301f', accent: '#a2492a', accent2: '#d88a5e', pcolor: '#c98a5e', frame: 'arch', particles: 'leaves', bgfx: 'watercolor', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  winter: { name: 'Tuyết trắng mùa đông', bg1: '#2d4c72', bg2: '#081322', ink: '#f2f7ff', accent: '#bcd5f1', accent2: '#ffffff', pcolor: '#ffffff', frame: 'thin', particles: 'snow', watermark: false, monogram: true, beams: true, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
+  rosegold: { name: 'Kim tuyến vàng hồng', bg1: '#4b2a37', bg2: '#11070a', ink: '#fdeee6', accent: '#e6b298', accent2: '#ffe2d3', pcolor: '#f1c3a9', frame: 'deco', particles: 'confetti', watermark: false, nameFont: 'Palatino Linotype', textFont: 'Cambria' },
 };
 
 // Cảnh = bộ chữ mẫu cho từng lúc trong tiệc cưới
@@ -223,15 +233,16 @@ const WEDDING_SCENES = {
 const WEDDING_SET = ['welcome', 'main', 'thanks']; // trọn bộ chương trình
 const HEADING_PRESETS = ['LỄ THÀNH HÔN', 'LỄ VU QUY', 'LỄ TÂN HÔN', 'TIỆC CƯỚI', 'WELCOME', 'SAVE THE DATE', 'CHÂN THÀNH CẢM ƠN', 'HAPPY WEDDING'];
 
-const WEDDING_FRAMES = [['double', 'Khung đôi góc lõm'], ['deco', 'Art-deco bậc thang'], ['thin', 'Viền mảnh'], ['floral', 'Hoa ở góc'], ['leafy', 'Cành lá ở góc'], ['none', 'Không khung']];
-const WEDDING_PARTICLES = [['petals', 'Cánh hoa rơi'], ['leaves', 'Lá rơi'], ['hearts', 'Trái tim bay lên'], ['bokeh', 'Đốm sáng bokeh'], ['sparkle', 'Lấp lánh'], ['gold', 'Bụi vàng rơi'], ['stardust', 'Mưa bụi sao (rèm sáng + đám sao dưới)'], ['galaxy', 'Ngân hà (dải sao chéo)'], ['none', 'Không']];
+const WEDDING_FRAMES = [['double', 'Khung đôi góc lõm'], ['deco', 'Art-deco bậc thang'], ['thin', 'Viền mảnh'], ['floral', 'Hoa ở góc'], ['leafy', 'Cành lá ở góc'], ['peach', 'Cành hoa đào'], ['arch', 'Cổng vòm'], ['none', 'Không khung']];
+const WEDDING_PARTICLES = [['petals', 'Cánh hoa rơi'], ['blossom', 'Hoa đào rơi'], ['leaves', 'Lá rơi'], ['hearts', 'Trái tim bay lên'], ['bokeh', 'Đốm sáng bokeh'], ['sparkle', 'Lấp lánh'], ['gold', 'Bụi vàng rơi'], ['confetti', 'Kim tuyến rơi'], ['snow', 'Tuyết rơi'], ['fairy', 'Đèn dây lấp lánh'], ['fireworks', 'Pháo hoa'], ['stardust', 'Mưa bụi sao (rèm sáng + đám sao dưới)'], ['galaxy', 'Ngân hà (dải sao chéo)'], ['none', 'Không']];
+const WEDDING_BGFX = [['none', 'Trơn'], ['satin', 'Lụa satin'], ['watercolor', 'Màu nước loang']];
 const PHOTO_SHAPES = [['circle', 'Tròn'], ['arch', 'Vòm cửa'], ['rounded', 'Chữ nhật bo góc']];
-const THEME_KEYS = ['bg1', 'bg2', 'ink', 'accent', 'accent2', 'pcolor', 'frame', 'particles', 'watermark', 'monogram', 'beams', 'meteors', 'nameFont', 'textFont'];
+const THEME_KEYS = ['bg1', 'bg2', 'ink', 'accent', 'accent2', 'pcolor', 'frame', 'particles', 'bgfx', 'watermark', 'monogram', 'beams', 'meteors', 'nameFont', 'textFont'];
 const COUPLE_KEYS = ['name1', 'joiner', 'name2', 'date', 'lunar', 'venue', 'family1', 'family2', 'photoId']; // thông tin dùng chung cho mọi nền cưới
 
 function weddingDefaults(theme = 'songhy', scene = 'main') {
   const t = WEDDING_THEMES[theme] || WEDDING_THEMES.songhy, s = WEDDING_SCENES[scene] || WEDDING_SCENES.main;
-  const th = {}; for (const k of THEME_KEYS) th[k] = t[k] ?? false;
+  const th = {}; for (const k of THEME_KEYS) th[k] = t[k] ?? (k === 'bgfx' ? 'none' : false);
   return {
     theme, scene, ...th,
     heading: t.noHeading && scene === 'main' ? '' : s.heading, mono: '', intro: s.intro, message: s.message,
@@ -258,7 +269,9 @@ function paintBackground(c, w, h, g) {
   // hoa văn chìm: chấm lưới thoi rất nhạt
   const u = Math.min(w, h), step = Math.max(14, u * 0.055);
   c.fillStyle = rgba(g.accent, isDark(g) ? 0.05 : 0.07);
-  if (g.particles !== 'galaxy' && g.particles !== 'stardust') for (let y = step / 2, r = 0; y < h; y += step, r++) for (let x = (r % 2 ? step / 2 : 0); x < w + step; x += step) {
+  if (g.bgfx === 'satin') paintSatin(c, w, h, g);
+  else if (g.bgfx === 'watercolor') paintWatercolor(c, w, h, g);
+  else if (!['galaxy', 'stardust', 'fairy', 'fireworks'].includes(g.particles)) for (let y = step / 2, r = 0; y < h; y += step, r++) for (let x = (r % 2 ? step / 2 : 0); x < w + step; x += step) {
     c.beginPath(); c.moveTo(x, y - u * 0.006); c.lineTo(x + u * 0.006, y); c.lineTo(x, y + u * 0.006); c.lineTo(x - u * 0.006, y); c.fill();
   }
   if (g.beams) paintBeams(c, w, h, g);
@@ -270,6 +283,44 @@ function paintBackground(c, w, h, g) {
   const v = c.createRadialGradient(w / 2, h / 2, u * 0.35, w / 2, h / 2, Math.hypot(w, h) * 0.6);
   v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, isDark(g) ? 'rgba(0,0,0,0.45)' : rgba(g.accent, 0.14));
   c.fillStyle = v; c.fillRect(0, 0, w, h);
+}
+
+// lụa satin: các nếp gấp chéo, vệt bóng hẹp + bóng đổ rộng (tính trên lưới nhỏ rồi phóng mượt)
+function paintSatin(c, w, h, g) {
+  const sw = 240, sh = Math.max(24, Math.round(sw * h / w));
+  const s = document.createElement('canvas'); s.width = sw; s.height = sh;
+  const sx = s.getContext('2d'), img = sx.createImageData(sw, sh), d = img.data;
+  const dark = isDark(g), [hr, hg, hb] = dark ? rgb(g.accent2) : [255, 255, 255], [dr, dg, db] = dark ? [0, 0, 0] : rgb(g.accent);
+  const asp = w / h;
+  for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) {
+    const X = x / sw * asp, Y = y / sh;
+    const t = X * 0.82 + Y * 0.57; // trục nếp chéo
+    const v = Math.sin(t * 7.5 + 1.7 * Math.sin(t * 2.1 + Y * 3.3) + 0.9 * Math.sin(X * 3.7 - Y * 2.2));
+    const hi = Math.pow(Math.max(0, v), 4), sh2 = Math.pow(Math.max(0, -v), 1.4);
+    const i = (y * sw + x) * 4;
+    if (hi > sh2) { d[i] = hr; d[i + 1] = hg; d[i + 2] = hb; d[i + 3] = hi * (dark ? 70 : 150); }
+    else { d[i] = dr; d[i + 1] = dg; d[i + 2] = db; d[i + 3] = sh2 * (dark ? 120 : 55); }
+  }
+  sx.putImageData(img, 0, 0);
+  c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+  c.drawImage(s, 0, 0, w, h); c.restore();
+}
+// màu nước loang: các mảng màu mềm ở hai góc chéo
+function paintWatercolor(c, w, h, g) {
+  const u = Math.min(w, h), dark = isDark(g);
+  c.save(); c.globalCompositeOperation = dark ? 'lighter' : 'multiply';
+  const cols = [g.accent2, g.pcolor || g.accent2, g.accent];
+  for (const [cx, cy, k] of [[0, 0, 1], [w, h, 1], [w, 0, 0.55], [0, h, 0.55]]) {
+    for (let i = 0; i < 9; i++) {
+      const r = u * (0.18 + hash(i + cx, 61 + cy) * 0.32) * k;
+      const x = cx + (cx ? -1 : 1) * hash(i, 62 + k) * u * 0.38 * k, y = cy + (cy ? -1 : 1) * hash(i, 63 + k) * u * 0.3 * k;
+      const col = cols[i % 3], a = (dark ? 0.07 : 0.16) * (0.5 + hash(i, 64));
+      const gr = c.createRadialGradient(x, y, r * 0.2, x, y, r);
+      gr.addColorStop(0, rgba(col, a)); gr.addColorStop(0.7, rgba(col, a * 0.6)); gr.addColorStop(1, rgba(col, 0));
+      c.fillStyle = gr; c.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+  }
+  c.restore();
 }
 
 // các vệt sáng dọc chiếu từ trên xuống (kiểu sân khấu tiệc cưới)
@@ -469,6 +520,38 @@ function branch(c, x, y, sx, sy, u, g) {
   c.restore();
 }
 
+// cổng vòm: hình chữ nhật bo tròn lớn ở hai góc trên (màn dọc thành vòm bán nguyệt)
+function archPath(c, x, y, w, h) {
+  const R = Math.min(w / 2, h * 0.42);
+  c.beginPath(); c.moveTo(x, y + h); c.lineTo(x, y + R); c.arcTo(x, y, x + R, y, R);
+  c.lineTo(x + w - R, y); c.arcTo(x + w, y, x + w, y + R, R); c.lineTo(x + w, y + h); c.closePath();
+}
+// cành hoa đào: thân cong nâu, nhánh phụ, hoa 5 cánh + nụ
+function peachBranch(c, x, y, sx, sy, L, g, seed) {
+  c.save(); c.translate(x, y); c.scale(sx, sy);
+  const wood = rgba(g.ink, 0.78), pt = t => [L * t, L * (0.08 * Math.sin(t * 5) + 0.22 * t * t)];
+  c.strokeStyle = wood; c.lineCap = 'round';
+  c.lineWidth = L * 0.018; c.beginPath(); c.moveTo(0, 0);
+  for (let t = 0.05; t <= 1.0001; t += 0.05) { const [px, py] = pt(t); c.lineTo(px, py); }
+  c.stroke();
+  const blooms = [];
+  for (let k = 0; k < 4; k++) { // nhánh phụ
+    const t0 = 0.2 + k * 0.2, [px, py] = pt(t0), up = k % 2 ? -1 : 1, len = L * (0.22 - k * 0.03);
+    const ex = px + len * 0.6, ey = py + up * len * 0.75;
+    c.lineWidth = L * 0.008; c.beginPath(); c.moveTo(px, py); c.quadraticCurveTo(px + len * 0.1, py + up * len * 0.5, ex, ey); c.stroke();
+    blooms.push([ex, ey, 1], [px + len * 0.3, py + up * len * 0.45, 0.8]);
+  }
+  for (let i = 0; i < 7; i++) { const [px, py] = pt(0.15 + i * 0.13); blooms.push([px + (hash(i, seed + 80) - 0.5) * L * 0.06, py + (hash(i, seed + 81) - 0.5) * L * 0.08, 0.6 + hash(i, seed + 82) * 0.5]); }
+  blooms.forEach(([bx, by, s], i) => {
+    const r = L * 0.055 * s;
+    if (hash(i, seed + 83) < 0.22) { c.fillStyle = g.accent; c.beginPath(); c.ellipse(bx, by, r * 0.35, r * 0.5, hash(i, seed) * 3, 0, 7); c.fill(); return; } // nụ
+    flower(c, bx, by, r * 1.5, rgba(g.pcolor || g.accent2, 0.95), rgba('#ffffff', 0.9));
+    flower(c, bx, by, r * 0.85, rgba('#ffffff', 0.35), g.accent);
+    c.fillStyle = g.accent; for (let k = 0; k < 6; k++) { const a = k * 1.05 + i; c.beginPath(); c.arc(bx + Math.cos(a) * r * 0.42, by + Math.sin(a) * r * 0.42, Math.max(0.6, r * 0.06), 0, 7); c.fill(); }
+  });
+  c.restore();
+}
+
 function paintFrame(c, w, h, g) {
   const u = Math.min(w, h), d = u * 0.045, lw = Math.max(1, u * 0.0035);
   c.save(); c.lineWidth = lw; c.strokeStyle = goldStroke(c, g, 0, 0, w, h); c.fillStyle = c.strokeStyle;
@@ -505,6 +588,15 @@ function paintFrame(c, w, h, g) {
     c.lineWidth = lw * 0.6; c.strokeRect(d, d, w - 2 * d, h - 2 * d);
     branch(c, d, d, 1, 1, u, g); branch(c, w - d, h - d, -1, -1, u, g);
     branch(c, w - d, d, -1, 1, u * 0.6, g); branch(c, d, h - d, 1, -1, u * 0.6, g);
+  } else if (g.frame === 'arch') {
+    archPath(c, d, d, w - 2 * d, h - 2 * d); c.stroke();
+    const o = u * 0.018; c.lineWidth = lw * 0.6; archPath(c, d + o, d + o, w - 2 * d - 2 * o, h - 2 * d - 2 * o); c.stroke();
+    diamond(c, w / 2, d, u * 0.014);
+    branch(c, d + o, h - d - o, 1, -1, u * 0.75, g); branch(c, w - d - o, h - d - o, -1, -1, u * 0.75, g);
+  } else if (g.frame === 'peach') {
+    c.lineWidth = lw * 0.5; c.globalAlpha = 0.7; c.strokeRect(d * 1.3, d * 1.3, w - 2.6 * d, h - 2.6 * d); c.globalAlpha = 1;
+    peachBranch(c, 0, u * 0.02, 1, 1, u * 0.62, g, 1);
+    peachBranch(c, w, h - u * 0.02, -1, -1, u * 0.48, g, 2);
   }
   c.restore();
 }
@@ -690,6 +782,8 @@ function paintWeddingStatic(c, w, h, g, photo) {
   let bx = inset, by = inset, bw = w - 2 * inset, bh = h - 2 * inset;
   // mưa bụi sao: chừa phần dưới cho đám sao lấp lánh (như sân khấu thật)
   if (g.particles === 'stardust' && w / h < 3) { by = h * 0.06; bh = h * 0.58; }
+  if (g.frame === 'arch') { by += u * 0.04; bh -= u * 0.04; } // chừa phần bo tròn của vòm
+  if (g.particles === 'fairy' && w / h < 3) { by += h * 0.08; bh -= h * 0.08; bx += w * 0.06; bw -= w * 0.12; } // chừa dây đèn trên + rèm đèn hai bên
   if (photo) {
     const pw = g.photoShape === 'circle' ? 1 : 0.8; // tỉ lệ rộng / cao của khung ảnh
     if (w / h >= 1.3) {
@@ -739,6 +833,15 @@ function sprite(type, col, px) {
     c.fillStyle = gr; c.fillRect(0, 0, px * 2, px * 2);
     c.fillStyle = '#ffffff'; c.beginPath();
     c.moveTo(m, m - px); c.quadraticCurveTo(m, m, m + px, m); c.quadraticCurveTo(m, m, m, m + px); c.quadraticCurveTo(m, m, m - px, m); c.quadraticCurveTo(m, m, m, m - px); c.fill();
+  } else if (type === 'snow') {
+    const gr = c.createRadialGradient(m, m, 0, m, m, px * 0.8); gr.addColorStop(0, rgba(col, 0.95)); gr.addColorStop(0.45, rgba(col, 0.6)); gr.addColorStop(1, rgba(col, 0));
+    c.fillStyle = gr; c.beginPath(); c.arc(m, m, px, 0, Math.PI * 2); c.fill();
+  } else if (type === 'blossom') {
+    flower(c, m, m, px * 0.85, col, 'rgba(255,255,255,0.95)');
+    c.globalAlpha = 0.45; flower(c, m, m, px * 0.5, '#ffffff', col); c.globalAlpha = 1;
+  } else if (type === 'confetti') {
+    const gr = c.createLinearGradient(m - px * 0.8, 0, m + px * 0.8, 0); gr.addColorStop(0, col); gr.addColorStop(0.5, '#ffffff'); gr.addColorStop(1, col);
+    c.fillStyle = gr; c.fillRect(m - px * 0.8, m - px * 0.32, px * 1.6, px * 0.64);
   } else { // gold
     const gr = c.createRadialGradient(m, m, 0, m, m, px); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.25, rgba(col, 0.95)); gr.addColorStop(1, rgba(col, 0));
     c.fillStyle = gr; c.beginPath(); c.arc(m, m, px, 0, Math.PI * 2); c.fill();
@@ -754,14 +857,18 @@ function paintWeddingParticles(c, w, h, g, t) {
   const u = Math.min(w, h), area = Math.max(0.4, Math.min(2.5, (w * h) / (1920 * 1080)));
   if (type === 'stardust') { paintStardust(c, w, h, g, t); return; }
   if (type === 'galaxy') { paintGalaxyStars(c, w, h, g, t); return; }
-  const base = { petals: 34, leaves: 26, hearts: 22, bokeh: 26, sparkle: 46, gold: 70 }[type] || 30;
+  if (type === 'fairy') { paintFairy(c, w, h, g, t); return; }
+  if (type === 'fireworks') { paintFireworks(c, w, h, g, t); return; }
+  const base = { petals: 34, blossom: 28, leaves: 26, hearts: 22, bokeh: 26, sparkle: 46, gold: 70, confetti: 60, snow: 110 }[type] || 30;
   const n = Math.round(base * area * Math.max(0, g.density ?? 1));
-  const sz = { petals: 0.022, leaves: 0.026, hearts: 0.018, bokeh: 0.032, sparkle: 0.016, gold: 0.006 }[type] * u * (g.psize || 1);
+  const sz = ({ petals: 0.022, blossom: 0.022, leaves: 0.026, hearts: 0.018, bokeh: 0.032, sparkle: 0.016, gold: 0.006, confetti: 0.012, snow: 0.008 }[type] || 0.02) * u * (g.psize || 1);
   const sp = g.pspeed ?? 1, col = g.pcolor || g.accent2;
-  const spr = sprite(type, col, sz);
-  const half = spr.width / 2;
+  // kim tuyến: ba màu xen kẽ
+  const sprs = type === 'confetti' ? [col, g.accent2, g.accent].map(cc => sprite(type, cc, sz)) : [sprite(type, col, sz)];
+  const half = sprs[0].width / 2;
   c.save();
   for (let i = 0; i < n; i++) {
+    const spr = sprs[i % sprs.length];
     const r1 = hash(i, 1), r2 = hash(i, 2), r3 = hash(i, 3), r4 = hash(i, 4), r5 = hash(i, 5);
     const k = 0.55 + r3 * 0.9; // kích thước riêng từng hạt
     let x, y, rot = 0, sx = 1, a = 1;
@@ -771,12 +878,14 @@ function paintWeddingParticles(c, w, h, g, t) {
       if (a < 0.02) continue;
     } else {
       const rising = type === 'hearts' || type === 'bokeh';
-      const v = (type === 'bokeh' ? 0.018 : type === 'gold' ? 0.07 : 0.055) * (0.6 + r4 * 0.8) * sp; // phần chiều cao / giây
+      const v = ({ bokeh: 0.018, gold: 0.07, confetti: 0.08, snow: 0.04 }[type] || 0.055) * (0.6 + r4 * 0.8) * sp; // phần chiều cao / giây
       const m = sz * 2 / h;
       let p = (r2 + t * v) % 1; p = p * (1 + 2 * m) - m;
       y = (rising ? 1 - p : p) * h;
-      x = r1 * w + Math.sin(t * sp * (0.35 + r3 * 0.5) + r5 * 6.283) * u * (type === 'bokeh' ? 0.03 : 0.06);
-      if (type === 'petals' || type === 'leaves') { rot = r5 * 6.283 + t * sp * (r3 - 0.5) * 2.2; sx = Math.cos(t * sp * (0.8 + r4) + r1 * 6.283); }
+      x = r1 * w + Math.sin(t * sp * (0.35 + r3 * 0.5) + r5 * 6.283) * u * (type === 'bokeh' ? 0.03 : type === 'snow' ? 0.04 : 0.06);
+      if (type === 'petals' || type === 'leaves' || type === 'blossom' || type === 'confetti') { rot = r5 * 6.283 + t * sp * (r3 - 0.5) * (type === 'confetti' ? 4 : 2.2); sx = Math.cos(t * sp * (type === 'confetti' ? 2.5 + r4 * 3 : 0.8 + r4) + r1 * 6.283); }
+      if (type === 'blossom') sx = 0.55 + 0.45 * Math.abs(sx);
+      if (type === 'snow') a = 0.45 + 0.55 * r5;
       if (type === 'hearts') { rot = Math.sin(t * sp + r5 * 6) * 0.35; a = 0.55 + 0.35 * r5; }
       if (type === 'bokeh') a = 0.2 + 0.4 * Math.pow(Math.sin(t * 0.4 * sp + r5 * 6.283) * 0.5 + 0.5, 2);
       if (type === 'gold') a = 0.5 + 0.5 * Math.abs(Math.sin(t * 2 * sp + r5 * 6.283));
@@ -829,6 +938,82 @@ function paintStardust(c, w, h, g, t) {
   c.restore();
 }
 
+// Đèn dây vàng ấm: các dải đèn võng ngang phía trên + rèm đèn buông hai bên, bóng đèn nhấp nháy
+function paintFairy(c, w, h, g, t) {
+  const u = Math.min(w, h), dens = Math.max(0.2, g.density ?? 1), sp = g.pspeed ?? 1, col = g.pcolor || g.accent2;
+  const spr = sprite('gold', col, u * 0.0065 * (g.psize || 1)), half = spr.width / 2;
+  const glow = sprite('bokeh', col, u * 0.022 * (g.psize || 1)), gh = glow.width / 2;
+  const bulbs = [];
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+  c.strokeStyle = rgba(g.accent, 0.22); c.lineWidth = Math.max(1, u * 0.0015);
+  // dải võng ngang
+  for (let r = 0; r < 2; r++) {
+    const n = Math.max(2, Math.round(w / h * 2)) + r, sw = w / n, sag = h * (0.09 + r * 0.035), y0 = -h * 0.01 + r * h * 0.015;
+    for (let s = 0; s < n; s++) {
+      const x0 = s * sw - (r ? sw / 2 : 0), x1 = x0 + sw;
+      c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo((x0 + x1) / 2, y0 + sag * 2, x1, y0); c.stroke();
+      const nb = Math.round(13 * dens);
+      for (let k = 1; k < nb; k++) { const q = k / nb; bulbs.push([x0 + (x1 - x0) * q, y0 + sag * 4 * q * (1 - q), 1]); }
+    }
+  }
+  // rèm đèn hai bên
+  const ns = Math.round(6 * dens);
+  for (const side of [0, 1]) for (let i = 0; i < ns; i++) {
+    const fx = 0.015 + (i / Math.max(1, ns - 1)) * 0.13 + (hash(i, 90 + side) - 0.5) * 0.01;
+    const x = side ? w * (1 - fx) : w * fx, len = h * (0.55 + hash(i, 92 + side) * 0.35);
+    c.beginPath(); c.moveTo(x, 0); c.lineTo(x, len); c.stroke();
+    const step = u * 0.04;
+    for (let y = step * (0.5 + hash(i, 94)); y < len; y += step) bulbs.push([x, y, Math.max(0.15, 1 - y / len * 0.85)]);
+  }
+  c.globalCompositeOperation = 'lighter';
+  bulbs.forEach(([x, y, f], i) => {
+    const r1 = hash(i, 96), r2 = hash(i, 97);
+    const tw = 0.45 + 0.55 * Math.pow(0.5 + 0.5 * Math.sin(t * sp * (0.8 + r1 * 2.4) + r2 * 40), 2);
+    c.globalAlpha = 0.22 * tw * f; c.drawImage(glow, x - gh, y - gh);
+    c.globalAlpha = tw * f; c.drawImage(spr, x - half, y - half);
+  });
+  c.restore();
+}
+
+// Pháo hoa: tên lửa bay lên rồi nổ thành chùm tia, rơi nhẹ và tắt dần
+function paintFireworks(c, w, h, g, t) {
+  const u = Math.min(w, h), sp = Math.max(0.1, g.pspeed ?? 1), dens = Math.max(0, g.density ?? 1);
+  const lanes = Math.max(1, Math.round(5 * dens * Math.sqrt(Math.max(0.6, w / h / 1.6))));
+  const cols = [g.pcolor || g.accent2, g.accent2, '#ffffff', '#ffb3c6', '#bfe0ff', g.accent];
+  const per = 3.0, rise = 0.7, burst = 2.0;
+  c.save(); c.globalCompositeOperation = 'lighter'; c.setTransform(1, 0, 0, 1, 0, 0);
+  for (let L = 0; L < lanes; L++) {
+    const tt = t * sp + L * per * 0.618, slot = Math.floor(tt / per), p = tt - slot * per;
+    const side = hash(slot, 60 + L);
+    const bx = (side < 0.5 ? 0.04 + side * 0.36 : 0.78 + (side - 0.5) * 0.36) * w; // bắn ở hai bên, chừa giữa cho chữ
+    const by = h * (0.1 + 0.22 * hash(slot, 70 + L));
+    const col = cols[Math.floor(hash(slot, 80 + L) * cols.length)];
+    const dot = sprite('gold', col, u * 0.006 * (g.psize || 1)), hd = dot.width / 2;
+    if (p < rise) { // tên lửa
+      const q = p / rise, y = h + (by - h) * (1 - Math.pow(1 - q, 2));
+      for (let k = 0; k < 5; k++) { c.globalAlpha = (1 - k / 5) * 0.8; c.drawImage(dot, bx - hd, y + k * u * 0.012 - hd); }
+      continue;
+    }
+    const q = (p - rise) / burst; if (q > 1) continue;
+    const R = u * (0.12 + 0.09 * hash(slot, 90 + L)), n = 56;
+    for (let k = 0; k < n; k++) {
+      const ang = k / n * 6.283 + hash(k, slot) * 0.12, spd = 0.75 + 0.25 * hash(k, slot + 7);
+      for (let tr = 0; tr < 3; tr++) { // vệt đuôi
+        const qq = Math.max(0, q - tr * 0.035), e = 1 - Math.pow(1 - qq, 2.4);
+        const x = bx + Math.cos(ang) * R * spd * e, y = by + Math.sin(ang) * R * spd * e + qq * qq * u * 0.09;
+        const a = Math.pow(1 - q, 1.4) * (1 - tr * 0.35) * (0.7 + 0.3 * Math.sin(t * 30 + k));
+        if (a < 0.03) continue;
+        c.globalAlpha = a; c.drawImage(dot, x - hd, y - hd);
+      }
+    }
+    if (q < 0.15) { // chớp sáng lúc nổ
+      const fl = c.createRadialGradient(bx, by, 0, bx, by, R * 0.6); fl.addColorStop(0, rgba(col, 0.35 * (1 - q / 0.15))); fl.addColorStop(1, rgba(col, 0));
+      c.globalAlpha = 1; c.fillStyle = fl; c.fillRect(bx - R, by - R, R * 2, R * 2);
+    }
+  }
+  c.restore();
+}
+
 
 // ================== Trang tạo mẫu ==================
 (() => {
@@ -871,6 +1056,7 @@ function paintStardust(c, w, h, g, t) {
   opt($('scene'), Object.entries(WEDDING_SCENES).map(([k, s]) => [k, s.name]), scene);
   opt($('frame'), WEDDING_FRAMES, g.frame);
   opt($('particles'), WEDDING_PARTICLES, g.particles);
+  opt($('bgfx'), WEDDING_BGFX, g.bgfx);
   opt($('photoShape'), PHOTO_SHAPES.map(([v, t]) => [v, 'Khung ' + t.toLowerCase()]), g.photoShape);
   opt($('nameFont'), NAME_FONTS.map(([v, t]) => [v, t]), g.nameFont);
   opt($('textFont'), TEXT_FONTS, g.textFont);
@@ -947,7 +1133,7 @@ function paintStardust(c, w, h, g, t) {
       b.append(c, s); box.append(b); thumbs.push([id, c]);
       b.onclick = () => {
         theme = id; box.querySelectorAll('.theme').forEach(x => x.classList.remove('on')); b.classList.add('on');
-        for (const k of THEME_KEYS) if (k !== 'nameFont' && k !== 'textFont') g[k] = t[k] ?? false;
+        for (const k of THEME_KEYS) if (k !== 'nameFont' && k !== 'textFont') g[k] = t[k] ?? (k === 'bgfx' ? 'none' : false);
         if (t.noHeading && scene === 'main') g.heading = '';
         else if (!g.heading) g.heading = WEDDING_SCENES[scene].heading;
         changed(); syncForm();
